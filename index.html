@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F4E79">
+<title>ยิ้มนับ · นับเหรียญจากรูป</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+:root{--bg:#F3F5F7;--card:#FFFFFF;--ink:#15202B;--muted:#5A6672;--line:#DDE2E7;--line2:#C5CCD3;--primary:#1F4E79;--primary-soft:#E3ECF5;--accent:#F2B33D;--bad:#C0392B;--bad-soft:#FDECEA;--ok:#1E7A46;--ok-soft:#DDF1E4;--warn-ink:#8A5300;--warn-soft:#FFF1D6;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Thai',system-ui,sans-serif;font-size:15px;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+.app{max-width:560px;margin:0 auto;min-height:100vh;position:relative}
+.screen{padding-block:20px 110px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:16px}
+.screen[hidden]{display:none}
+h1{margin:0;font-size:24px;font-weight:700}
+h2{margin:0;font-size:17px;font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 18px;border-radius:16px;border:1px solid var(--line2);background:#fff;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.big{min-height:72px;font-size:20px;font-weight:700;border-radius:18px}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#15202B}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.danger{color:#A93226;border-color:#F3B8B1}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.block{width:100%}
+.icon-btn{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.icon-btn.plain{border:none;background:transparent}
+.icon-btn:disabled{opacity:.35}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#EEF1F4;font-size:14px}
+.chip.blue{background:var(--primary-soft);color:var(--primary);font-weight:600}
+.pill{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:#1E5E37}
+.pill.warn{background:var(--warn-soft);color:var(--warn-ink)}
+.pill.bad{background:var(--bad-soft);color:#8E2A1F}
+.hero{background:var(--primary);color:#fff;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:2px}
+.hero .lbl{color:#CFDDEA;font-size:14px}
+.hero .big{font-size:34px;font-weight:700;line-height:1.25}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:12px;cursor:pointer;text-align:left;width:100%}
+.item img,.item .thumb{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#17181B;flex:none}
+.item .grow{flex:1;min-width:0;display:flex;flex-direction:column}
+.item .amt{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.empty{padding:18px;text-align:center;color:var(--muted)}
+.topbar{display:flex;align-items:center;gap:6px;margin:-8px -8px 0}
+.topbar h1{font-size:19px;flex:1}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom, 0px);z-index:20}
+nav.tabs button{background:none;border:none;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--muted);cursor:pointer}
+nav.tabs button.on{color:var(--primary);font-weight:600}
+nav.tabs[hidden]{display:none}
+.actionbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));z-index:20}
+.actionbar .in{max-width:528px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.actionbar[hidden]{display:none}
+.stage{background:#0E1013;border-radius:14px;overflow:auto;max-height:62vh;position:relative}
+#view{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}
+.zoombar{display:flex;align-items:center;gap:8px}
+.hint{font-size:13px;color:var(--muted)}
+.banner{border-radius:12px;padding:10px 14px;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.banner.bad{background:var(--bad-soft);border:1px solid #F3B8B1;color:#8E2A1F}
+.banner.info{background:var(--primary-soft);color:#163A5C}
+.sumtable{width:100%;border-collapse:collapse;font-size:15px}
+.sumtable th{color:var(--muted);font-weight:600;font-size:13px;text-align:left;padding:6px 0;border-bottom:1px solid #EEF1F4}
+.sumtable td{padding:7px 0}
+.sumtable .r{text-align:right}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:3px solid;margin-right:8px;vertical-align:-1px}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.total b{font-size:28px}
+#busy{position:fixed;inset:0;background:rgba(14,16,19,.55);display:flex;align-items:center;justify-content:center;z-index:50}
+#busy[hidden]{display:none}
+#busy .box{background:#fff;border-radius:16px;padding:20px 24px;display:flex;align-items:center;gap:12px;font-weight:600}
+.spin{width:22px;height:22px;border:3px solid var(--primary-soft);border-top-color:var(--primary);border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+dialog.sheet{border:none;padding:0;margin:auto auto 0;width:100%;max-width:560px;border-radius:24px 24px 0 0;max-height:90vh}
+dialog.sheet::backdrop{background:rgba(0,0,0,.45)}
+dialog.center{border:none;border-radius:20px;padding:20px;width:calc(100% - 32px);max-width:400px}
+dialog.center::backdrop{background:rgba(0,0,0,.45)}
+.sheet-in{padding:12px 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.grab{align-self:center;width:40px;height:5px;border-radius:3px;background:var(--line2)}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.types button{min-height:62px;border-radius:14px;border:1px solid var(--line2);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.types button b{font-size:17px}
+.types button span{font-size:12px;color:var(--muted)}
+.types button.on{border:2px solid var(--primary);background:var(--primary-soft);color:var(--primary)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:600;font-size:14px}
+.field input[type=text],.field select{min-height:46px;border:1px solid var(--line2);border-radius:12px;padding:0 12px;background:#fff}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-bottom:1px solid #EEF1F4;cursor:pointer}
+.switch:last-child{border-bottom:none}
+.switch input{width:22px;height:22px;flex:none}
+details.card summary{cursor:pointer;font-weight:600;min-height:28px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:12px}
+input[type=range]{width:100%}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:#fff;cursor:pointer}
+.filters button.on{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:12px}
+.steps .n{flex:none;width:28px;height:28px;border-radius:14px;background:var(--primary);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.kv span:first-child{color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#15202B;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;max-width:calc(100% - 32px)}
+#toast[hidden]{display:none}
+.status{font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.status .d{width:8px;height:8px;border-radius:50%;background:#A9B2BB}
+.status.ok .d{background:var(--ok)} .status.err{color:var(--bad)} .status.err .d{background:var(--bad)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== 1. Home ===== -->
+  <section class="screen" id="scr-home">
+    <div class="row between">
+      <div>
+        <div class="muted" id="hello">สวัสดี</div>
+        <h1>นับเหรียญ</h1>
+      </div>
+      <span class="status" id="cvStatus"><span class="d"></span><span id="cvText">กำลังเตรียมระบบ…</span></span>
+    </div>
+    <div class="row">
+      <span class="chip blue" id="branchChip">ยังไม่ได้ตั้งสาขา</span>
+      <span class="muted small" id="todayLabel"></span>
+    </div>
+    <div class="hero">
+      <span class="lbl">ยอดเหรียญวันนี้</span>
+      <span class="big" id="todayTotal">0.00 ฿</span>
+      <span class="lbl" id="todaySub">ยังไม่มีการนับวันนี้</span>
+    </div>
+    <label class="btn big accent" for="fileCam">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      ถ่ายรูปนับเหรียญ
+    </label>
+    <input id="fileCam" type="file" accept="image/*" capture="environment" hidden>
+    <input id="fileAlbum" type="file" accept="image/*" hidden>
+    <label class="btn" for="fileAlbum">เลือกรูปจากอัลบั้ม</label>
+    <div class="tiles">
+      <button class="tile" type="button" data-go="guide">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F4E79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        <b>วิธีถ่ายรูป</b><span class="muted small">ให้นับแม่นขึ้น</span>
+      </button>
+      <button class="tile" type="button" data-go="history">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F4E79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
+        <b>ประวัติการนับ</b><span class="muted small">ย้อนดูทุกครั้ง</span>
+      </button>
+    </div>
+    <div class="row between"><h2>ล่าสุด</h2><button class="btn" style="min-height:44px;border:none;background:transparent;color:var(--primary);padding:0 4px" type="button" data-go="history">ดูทั้งหมด</button></div>
+    <div class="list" id="recentList"></div>
+  </section>
+
+  <!-- ===== 2. Guide ===== -->
+  <section class="screen" id="scr-guide" hidden>
+    <div class="topbar">
+      <button class="icon-btn plain" type="button" data-go="home" aria-label="ย้อนกลับ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h1>วิธีถ่ายรูปให้แม่น</h1>
+    </div>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>ใช้ผ้ารองสีดำ น้ำเงินเข้ม หรือเขียวเข้ม</b><div class="muted small">สีที่ต่างจากเหรียญมาก ๆ ผ้าสีน้ำตาลหรือสีทองทำให้เหรียญหมองกลืนกับพื้น</div></div></li>
+      <li><span class="n">2</span><div><b>เกลี่ยเหรียญไม่ให้ซ้อนกัน</b><div class="muted small">ชิดกันได้ แต่อย่าทับกัน</div></div></li>
+      <li><span class="n">3</span><div><b>ถ่ายจากด้านบนตรง ๆ</b><div class="muted small">ใช้ขาตั้งมือถือได้จะดีที่สุด ถ่ายเอียงมากเหรียญด้านล่างจะดูใหญ่กว่าจริง</div></div></li>
+      <li><span class="n">4</span><div><b>ให้ผ้าเต็มกลางรูป</b><div class="muted small">ระบบดูสีผ้าจากกลางรูป เหรียญควรอยู่บนผ้าทั้งหมด</div></div></li>
+      <li><span class="n">5</span><div><b>แสงสว่างพอ ไม่ใช้แฟลช</b><div class="muted small">เลี่ยงเงาและจุดสะท้อนแสงบนเหรียญ</div></div></li>
+      <li><span class="n">6</span><div><b>ตรวจวงแดงก่อนกดบันทึก</b><div class="muted small">แตะเหรียญเพื่อแก้ชนิดหรือลบ แตะที่ว่างเพื่อเพิ่มเหรียญที่ระบบมองไม่เห็น</div></div></li>
+    </ol>
+    <label class="btn accent block" for="fileCam">เข้าใจแล้ว เริ่มถ่ายรูป</label>
+  </section>
+
+  <!-- ===== 3. Result ===== -->
+  <section class="screen" id="scr-result" hidden>
+    <div class="topbar">
+      <button class="icon-btn plain" type="button" data-go="home" aria-label="กลับหน้าหลัก"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h1>ผลการนับ</h1>
+      <button class="icon-btn" type="button" id="undoBtn" aria-label="ย้อนการแก้ไขล่าสุด" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg></button>
+    </div>
+    <div class="stage" id="stage"><canvas id="view"></canvas></div>
+    <div class="row between">
+      <span class="hint">แตะเหรียญ = แก้ / ลบ · แตะที่ว่าง = เพิ่มเหรียญ</span>
+      <div class="zoombar">
+        <button class="icon-btn" type="button" id="zoomOut" aria-label="ย่อรูป"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button class="icon-btn" type="button" id="zoomIn" aria-label="ขยายรูป"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+    </div>
+    <div id="banners" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div class="card">
+      <table class="sumtable">
+        <thead><tr><th>ชนิด</th><th class="r">จำนวน</th><th class="r">รวม (฿)</th></tr></thead>
+        <tbody id="sumBody"></tbody>
+      </table>
+    </div>
+    <div class="total"><span class="muted" id="totalNote">ยอดรวม</span><b id="totalVal">0.00 ฿</b></div>
+  </section>
+
+  <!-- ===== 4. Saved ===== -->
+  <section class="screen" id="scr-saved" hidden style="align-items:stretch">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:32px;text-align:center">
+      <div style="width:92px;height:92px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:flex;align-items:center;justify-content:center">
+        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h1>บันทึกเรียบร้อย</h1>
+      <p class="muted" style="margin:0">ตอนนี้เก็บไว้ในเครื่องนี้ (เฟส 3 จะส่งเข้า Google Sheet ด้วย)</p>
+    </div>
+    <div class="card" id="savedCard"></div>
+    <label class="btn accent block" for="fileCam">นับรอบถัดไป</label>
+    <button class="btn block" type="button" data-go="home">กลับหน้าหลัก</button>
+  </section>
+
+  <!-- ===== 5. History ===== -->
+  <section class="screen" id="scr-history" hidden>
+    <h1>ประวัติการนับ</h1>
+    <div class="filters" id="histFilters">
+      <button type="button" data-f="today" class="on">วันนี้</button>
+      <button type="button" data-f="7d">7 วัน</button>
+      <button type="button" data-f="all">ทั้งหมด</button>
+    </div>
+    <div class="tiles">
+      <div class="card"><div class="muted small">ยอดรวม</div><div style="font-size:22px;font-weight:700" id="histTotal">0.00 ฿</div></div>
+      <div class="card"><div class="muted small">นับไป / เหรียญ</div><div style="font-size:22px;font-weight:700" id="histCount">0 ครั้ง</div></div>
+    </div>
+    <div class="list" id="histList"></div>
+  </section>
+
+  <!-- ===== 6. Settings ===== -->
+  <section class="screen" id="scr-settings" hidden>
+    <h1>ตั้งค่า</h1>
+    <div class="card" style="display:flex;flex-direction:column;gap:12px">
+      <h2>ผู้นับ</h2>
+      <div class="field"><label for="setName">ชื่อผู้นับ</label><input type="text" id="setName" placeholder="เช่น สมชาย"></div>
+      <div class="field"><label for="setBranch">สาขา / จุดที่นับ</label><input type="text" id="setBranch" placeholder="เช่น สาขา 1"></div>
+    </div>
+    <div class="card">
+      <h2>ชนิดเหรียญ</h2>
+      <label class="switch"><span><b>นับเฉพาะเหรียญ 10 บาท</b><br><span class="muted small">ทุกเหรียญในรูปเป็น 10 บาท (เช่น ตู้หยอดเหรียญ)</span></span><input type="checkbox" id="setOnly10"></label>
+      <label class="switch"><span><b>มีเหรียญ 2 บาทรุ่นเก่า (สีเงิน)</b><br><span class="muted small">เปิดเมื่อมีเหรียญนี้ปน</span></span><input type="checkbox" id="setOld2"></label>
+    </div>
+    <div class="card">
+      <h2>ขนาดอ้างอิง</h2>
+      <p class="muted small" style="margin:6px 0 10px" id="calInfo"></p>
+      <button class="btn block" type="button" id="clearCal">ล้างการปรับเทียบขนาด</button>
+    </div>
+    <details class="card">
+      <summary>ตั้งค่าการตรวจจับ (สำหรับจูนระบบ)</summary>
+      <div class="grid2">
+        <div class="field"><label for="setBg">วิธีแยกเหรียญจากพื้น</label>
+          <select id="setBg"><option value="color">เทียบกับสีผ้า (อัตโนมัติ แนะนำ)</option><option value="dark">พื้นสีดำ (ใช้ความสว่าง)</option><option value="light">พื้นสีขาว (ใช้ความสว่าง)</option></select></div>
+        <div class="field"><label for="setAuto">ระดับการแยก</label>
+          <select id="setAuto"><option value="1">อัตโนมัติ</option><option value="0">กำหนดเอง</option></select></div>
+        <div class="field"><label for="setThr">ระดับที่ใช้แยก: <span id="thrVal"></span></label><input id="setThr" type="range" min="5" max="250"><span class="muted small">ใช้เมื่อเลือก "กำหนดเอง"</span></div>
+        <div class="field"><label for="setMinD">ขนาดเหรียญเล็กสุด (พิกเซล): <span id="minDVal"></span></label><input id="setMinD" type="range" min="10" max="200"></div>
+        <div class="field"><label for="setSat">ความอิ่มสีที่ถือว่าไม่ใช่สีเงิน: <span id="satVal"></span></label><input id="setSat" type="range" min="0.05" max="0.5" step="0.01"></div>
+        <div class="field"><label for="setTol">ขนาดคลาดได้ไม่เกิน (มม.): <span id="tolVal"></span></label><input id="setTol" type="range" min="0.3" max="2" step="0.1"></div>
+        <label class="switch"><span>แสดงภาพขาวดำที่ระบบเห็น</span><input type="checkbox" id="setMask"></label>
+        <button class="btn" type="button" id="testBtn">ลองกับรูปทดสอบจำลอง</button>
+      </div>
+    </details>
+    <div class="card">
+      <h2>ข้อมูลในเครื่อง</h2>
+      <p class="muted small" style="margin:6px 0 10px">ประวัติการนับเก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น</p>
+      <button class="btn danger block" type="button" id="clearHist">ล้างประวัติทั้งหมด</button>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <button type="button" data-go="home" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>หน้าหลัก</button>
+    <button type="button" data-go="history" data-tab="history"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>ประวัติ</button>
+    <button type="button" data-go="settings" data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>ตั้งค่า</button>
+  </nav>
+
+  <div class="actionbar" id="resultBar" hidden>
+    <div class="in">
+      <label class="btn" for="fileCam">ถ่ายใหม่</label>
+      <button class="btn primary" type="button" id="saveBtn">ยืนยันและบันทึก</button>
+    </div>
+  </div>
+</div>
+
+<!-- coin / add-coin sheet -->
+<dialog class="sheet" id="sheet">
+  <div class="sheet-in">
+    <div class="grab"></div>
+    <div class="row between" style="align-items:flex-start">
+      <div><h2 id="shTitle" style="font-size:20px">เหรียญนี้คือ?</h2><div class="muted small" id="shInfo"></div></div>
+      <span class="pill bad" id="shGuess" hidden></span>
+    </div>
+    <div class="types" id="shTypes"></div>
+    <div id="shExtra" style="display:flex;flex-direction:column;gap:8px"></div>
+    <button class="btn block" type="button" id="shCancel" autofocus>ยกเลิก</button>
+  </div>
+</dialog>
+
+<!-- confirm dialog -->
+<dialog class="center" id="ask">
+  <h2 id="askTitle" style="font-size:19px"></h2>
+  <p class="muted" id="askText" style="margin:8px 0 14px"></p>
+  <div id="askBtns" style="display:flex;flex-direction:column;gap:8px"></div>
+</dialog>
+
+<!-- history detail -->
+<dialog class="center" id="histDlg">
+  <div id="histDetail"></div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+    <button class="btn danger" type="button" id="histDel">ลบรายการนี้</button>
+    <button class="btn" type="button" id="histClose">ปิด</button>
+  </div>
+</dialog>
+
+<div id="busy" hidden><div class="box"><span class="spin"></span><span id="busyText">กำลังนับเหรียญ…</span></div></div>
+<div id="toast" hidden></div>
+
+<script src="vision.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
