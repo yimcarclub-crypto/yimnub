@@ -2,22 +2,2087 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1F4E79">
-<title>ยิ้มนับ · นับเหรียญจากรูป</title>
-<meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbzy4U1musNIVbEw8p8qwv62Qcwp9MwZ2VPjvPoPggXzbrWTdV5zUSumryNCdy-lOn-B/exec">
+<title>ยิ้มนับ – นับเหรียญจากรูป</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;height:100%;background:#F3F5F7;font-family:'IBM Plex Sans Thai',system-ui,sans-serif;color:#15202B}
-.wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
-a.btn{display:inline-block;padding:16px 28px;border-radius:16px;background:#F2B33D;color:#15202B;font-weight:700;font-size:18px;text-decoration:none}
+:root{--bg:#F3F5F7;--card:#FFFFFF;--ink:#15202B;--muted:#5A6672;--line:#DDE2E7;--line2:#C5CCD3;--primary:#1F4E79;--primary-soft:#E3ECF5;--accent:#F2B33D;--bad:#C0392B;--bad-soft:#FDECEA;--ok:#1E7A46;--ok-soft:#DDF1E4;--warn-ink:#8A5300;--warn-soft:#FFF1D6}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Thai',system-ui,sans-serif;font-size:15px;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+.app{max-width:560px;margin:0 auto;min-height:100vh;position:relative}
+.screen{padding:20px 16px 110px;display:flex;flex-direction:column;gap:16px}
+.screen[hidden]{display:none}
+h1{margin:0;font-size:24px;font-weight:700}
+h2{margin:0;font-size:17px;font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 18px;border-radius:16px;border:1px solid var(--line2);background:#fff;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.big{min-height:72px;font-size:20px;font-weight:700;border-radius:18px}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#15202B}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.danger{color:#A93226;border-color:#F3B8B1}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.block{width:100%}
+.icon-btn{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.icon-btn.plain{border:none;background:transparent}
+.icon-btn:disabled{opacity:.35}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#EEF1F4;font-size:14px}
+.chip.blue{background:var(--primary-soft);color:var(--primary);font-weight:600}
+.pill{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:#1E5E37}
+.pill.warn{background:var(--warn-soft);color:var(--warn-ink)}
+.pill.bad{background:var(--bad-soft);color:#8E2A1F}
+.hero{background:var(--primary);color:#fff;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:2px}
+.hero .lbl{color:#CFDDEA;font-size:14px}
+.hero .big{font-size:34px;font-weight:700;line-height:1.25}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:12px;cursor:pointer;text-align:left;width:100%}
+.item img,.item .thumb{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#17181B;flex:none}
+.item .grow{flex:1;min-width:0;display:flex;flex-direction:column}
+.item .amt{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.empty{padding:18px;text-align:center;color:var(--muted)}
+.topbar{display:flex;align-items:center;gap:6px;margin:-8px -8px 0}
+.topbar h1{font-size:19px;flex:1}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav.tabs button{background:none;border:none;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--muted);cursor:pointer}
+nav.tabs button.on{color:var(--primary);font-weight:600}
+nav.tabs[hidden]{display:none}
+.actionbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:20}
+.actionbar .in{max-width:528px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.actionbar[hidden]{display:none}
+.stage{background:#0E1013;border-radius:14px;position:relative;overflow:hidden}
+/* normal view: the whole photo always fits on screen (no coin hidden below the fold) */
+.stage.fit{display:flex;justify-content:center}
+.stage.fit #view{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px)}
+/* zoomed view: bigger photo inside a scrollable box of the same height */
+.stage.zoomed{overflow:auto;max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px)}
+.stage.zoomed #view{max-width:none;height:auto}
+#view{display:block;touch-action:manipulation;cursor:crosshair}
+.zoombar{display:flex;align-items:center;gap:8px}
+.hint{font-size:13px;color:var(--muted)}
+.banner{border-radius:12px;padding:10px 14px;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.banner.bad{background:var(--bad-soft);border:1px solid #F3B8B1;color:#8E2A1F}
+.banner.info{background:var(--primary-soft);color:#163A5C}
+.sumtable{width:100%;border-collapse:collapse;font-size:15px}
+.sumtable th{color:var(--muted);font-weight:600;font-size:13px;text-align:left;padding:6px 0;border-bottom:1px solid #EEF1F4}
+.sumtable td{padding:7px 0}
+.sumtable .r{text-align:right}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:3px solid;margin-right:8px;vertical-align:-1px}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.total b{font-size:28px}
+#busy{position:fixed;inset:0;background:rgba(14,16,19,.55);display:flex;align-items:center;justify-content:center;z-index:50}
+#busy[hidden]{display:none}
+#busy .box{background:#fff;border-radius:16px;padding:20px 24px;display:flex;align-items:center;gap:12px;font-weight:600}
+.spin{width:22px;height:22px;border:3px solid var(--primary-soft);border-top-color:var(--primary);border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+dialog.sheet{border:none;padding:0;margin:auto auto 0;width:100%;max-width:560px;border-radius:24px 24px 0 0;max-height:90vh}
+dialog.sheet::backdrop{background:rgba(0,0,0,.45)}
+dialog.center{border:none;border-radius:20px;padding:20px;width:calc(100% - 32px);max-width:400px}
+dialog.center::backdrop{background:rgba(0,0,0,.45)}
+.sheet-in{padding:12px 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.grab{align-self:center;width:40px;height:5px;border-radius:3px;background:var(--line2)}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.types button{min-height:62px;border-radius:14px;border:1px solid var(--line2);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.types button b{font-size:17px}
+.types button span{font-size:12px;color:var(--muted)}
+.types button.on{border:2px solid var(--primary);background:var(--primary-soft);color:var(--primary)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:600;font-size:14px}
+.field input[type=text],.field select{min-height:46px;border:1px solid var(--line2);border-radius:12px;padding:0 12px;background:#fff}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-bottom:1px solid #EEF1F4;cursor:pointer}
+.switch:last-child{border-bottom:none}
+.switch input{width:22px;height:22px;flex:none}
+details.card summary{cursor:pointer;font-weight:600;min-height:28px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:12px}
+input[type=range]{width:100%}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:#fff;cursor:pointer}
+.filters button.on{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:12px}
+.steps .n{flex:none;width:28px;height:28px;border-radius:14px;background:var(--primary);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.modes{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.modes button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:#fff;cursor:pointer;white-space:nowrap}
+.modes button.on{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+.hl-row{cursor:pointer}
+.hl-row.on td{color:var(--primary);font-weight:600}
+.credit-card{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.credit-card.low{border-color:var(--accent);background:var(--warn-soft)}
+.plus{color:var(--ok)} .minus{color:var(--bad)}
+.item.pkg{cursor:default}
+.field input[type=email]{min-height:46px;border:1px solid var(--line2);border-radius:12px;padding:0 12px;background:#fff;font-size:16px}
+#loginCode{font-size:24px;letter-spacing:6px;text-align:center}
+.brand{display:flex;align-items:center;justify-content:center}
+.logo-h{display:flex;align-items:center;gap:8px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.kv span:first-child{color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#15202B;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;max-width:calc(100% - 32px)}
+#toast[hidden]{display:none}
+.status{font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.status .d{width:8px;height:8px;border-radius:50%;background:#A9B2BB}
+.status.ok .d{background:var(--ok)} .status.err{color:var(--bad)} .status.err .d{background:var(--bad)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1 style="margin:0;font-size:22px">ยิ้มนับ</h1>
-  <p style="margin:0">กำลังพาไปที่แอป…</p>
-  <a class="btn" href="https://script.google.com/macros/s/AKfycbzy4U1musNIVbEw8p8qwv62Qcwp9MwZ2VPjvPoPggXzbrWTdV5zUSumryNCdy-lOn-B/exec">เปิดแอปยิ้มนับ</a>
+<script>window.YIM_API_URL="https://script.google.com/macros/s/AKfycbzy4U1musNIVbEw8p8qwv62Qcwp9MwZ2VPjvPoPggXzbrWTdV5zUSumryNCdy-lOn-B/exec";</script>
+<div class="app">
+
+  <!-- ===== 1. Home ===== -->
+  <section class="screen" id="scr-home">
+    <div class="row between">
+      <div>
+        <div class="muted" id="hello">สวัสดี</div>
+        <h1 class="logo-h"><svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="102" rx="38" ry="11" fill="#B9780C"/><rect x="22" y="94" width="76" height="8" fill="#B9780C"/><ellipse cx="60" cy="94" rx="38" ry="11" fill="#F2B33D"/><ellipse cx="60" cy="88" rx="38" ry="11" fill="#B9780C"/><rect x="22" y="80" width="76" height="8" fill="#B9780C"/><ellipse cx="60" cy="80" rx="38" ry="11" fill="#F2B33D"/><ellipse cx="60" cy="53" rx="42" ry="27" fill="#B9780C"/><ellipse cx="60" cy="46" rx="42" ry="27" fill="#F2B33D"/><ellipse cx="60" cy="46" rx="34" ry="20" fill="none" stroke="#FFD978" stroke-width="2.5"/><circle cx="48" cy="41" r="4.2" fill="#14202B"/><circle cx="72" cy="41" r="4.2" fill="#14202B"/><path d="M47 51 Q60 61 73 51" fill="none" stroke="#14202B" stroke-width="5.5" stroke-linecap="round"/></svg>ยิ้มนับ</h1>
+      </div>
+      <span class="status" id="cvStatus"><span class="d"></span><span id="cvText">กำลังเตรียมระบบ…</span></span>
+    </div>
+    <div class="row">
+      <span class="chip blue" id="branchChip">ยังไม่ได้ตั้งสาขา</span>
+      <span class="muted small" id="todayLabel"></span>
+    </div>
+    <div class="card credit-card" id="creditBox">
+      <div><div class="muted small">เครดิตคงเหลือ</div><div style="font-size:22px;font-weight:700" id="creditVal">–</div><div class="muted small" id="creditSub"></div></div>
+      <button class="btn accent" type="button" data-go="topup" style="min-height:44px">เติมเครดิต</button>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px;padding:12px 14px">
+      <div class="row between"><b>นับเหรียญแบบ</b><span class="muted small" id="modeHint"></span></div>
+      <div class="modes" id="modeChips"></div>
+    </div>
+    <div class="hero">
+      <span class="lbl">ยอดเหรียญวันนี้</span>
+      <span class="big" id="todayTotal">0.00 ฿</span>
+      <span class="lbl" id="todaySub">ยังไม่มีการนับวันนี้</span>
+    </div>
+    <label class="btn big accent" for="fileCam">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      ถ่ายรูปนับเหรียญ
+    </label>
+    <input id="fileCam" type="file" accept="image/*" capture="environment" hidden>
+    <input id="fileAlbum" type="file" accept="image/*" hidden>
+    <label class="btn" for="fileAlbum">เลือกรูปจากอัลบั้ม</label>
+    <div class="tiles">
+      <button class="tile" type="button" data-go="guide">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F4E79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        <b>วิธีถ่ายรูป</b><span class="muted small">ให้นับแม่นขึ้น</span>
+      </button>
+      <button class="tile" type="button" data-go="history">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F4E79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
+        <b>ประวัติการนับ</b><span class="muted small">ย้อนดูทุกครั้ง</span>
+      </button>
+    </div>
+    <div class="row between"><h2>ล่าสุด</h2><button class="btn" style="min-height:44px;border:none;background:transparent;color:var(--primary);padding:0 4px" type="button" data-go="history">ดูทั้งหมด</button></div>
+    <div class="list" id="recentList"></div>
+  </section>
+
+  <!-- ===== 2. Guide ===== -->
+  <section class="screen" id="scr-guide" hidden>
+    <div class="topbar">
+      <button class="icon-btn plain" type="button" data-go="home" aria-label="ย้อนกลับ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h1>วิธีถ่ายรูปให้แม่น</h1>
+    </div>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>ใช้ผ้ารองสีดำ น้ำเงินเข้ม หรือเขียวเข้ม</b><div class="muted small">สีที่ต่างจากเหรียญมาก ๆ ผ้าสีน้ำตาลหรือสีทองทำให้เหรียญหมองกลืนกับพื้น</div></div></li>
+      <li><span class="n">2</span><div><b>เกลี่ยเหรียญไม่ให้ซ้อนกัน</b><div class="muted small">ชิดกันได้ แต่อย่าทับกัน</div></div></li>
+      <li><span class="n">3</span><div><b>ถ่ายจากด้านบนตรง ๆ</b><div class="muted small">ใช้ขาตั้งมือถือได้จะดีที่สุด ถ่ายเอียงมากเหรียญด้านล่างจะดูใหญ่กว่าจริง</div></div></li>
+      <li><span class="n">4</span><div><b>ให้ผ้าเต็มกลางรูป</b><div class="muted small">ระบบดูสีผ้าจากกลางรูป เหรียญควรอยู่บนผ้าทั้งหมด</div></div></li>
+      <li><span class="n">5</span><div><b>แสงสว่างพอ ไม่ใช้แฟลช</b><div class="muted small">เลี่ยงเงาและจุดสะท้อนแสงบนเหรียญ</div></div></li>
+      <li><span class="n">6</span><div><b>ตรวจวงแดงก่อนกดบันทึก</b><div class="muted small">แตะเหรียญเพื่อแก้ชนิดหรือลบ แตะที่ว่างเพื่อเพิ่มเหรียญที่ระบบมองไม่เห็น</div></div></li>
+      <li><span class="n">7</span><div><b>ยิ่งแก้ ยิ่งแม่น</b><div class="muted small">ทุกครั้งที่แก้แล้วกดบันทึก ระบบจะจำไว้ใช้แยกชนิดเหรียญในครั้งต่อไป</div></div></li>
+    </ol>
+    <label class="btn accent block" for="fileCam">เข้าใจแล้ว เริ่มถ่ายรูป</label>
+  </section>
+
+  <!-- ===== 3. Result ===== -->
+  <section class="screen" id="scr-result" hidden>
+    <div class="topbar">
+      <button class="icon-btn plain" type="button" data-go="home" aria-label="กลับหน้าหลัก"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h1>ผลการนับ</h1>
+      <button class="icon-btn" type="button" id="undoBtn" aria-label="ย้อนการแก้ไขล่าสุด" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg></button>
+    </div>
+    <div class="modes" id="resultModes"></div>
+    <div class="stage" id="stage"><canvas id="view"></canvas></div>
+    <div class="row between">
+      <span class="hint">แตะเหรียญ = แก้ / ลบ · แตะที่ว่าง = เพิ่มเหรียญ</span>
+      <div class="zoombar">
+        <button class="icon-btn" type="button" id="zoomOut" aria-label="ย่อรูป"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button class="icon-btn" type="button" id="zoomIn" aria-label="ขยายรูป"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+    </div>
+    <div id="banners" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div class="card">
+      <table class="sumtable">
+        <thead><tr><th>ชนิด</th><th class="r">จำนวน</th><th class="r">รวม (฿)</th></tr></thead>
+        <tbody id="sumBody"></tbody>
+      </table>
+    </div>
+    <div class="hint" id="hlHint" style="margin-top:-8px"></div>
+    <div class="total"><span class="muted" id="totalNote">ยอดรวม</span><b id="totalVal">0.00 ฿</b></div>
+    <div class="hint" id="learnNote"></div>
+  </section>
+
+  <!-- ===== 4. Saved ===== -->
+  <section class="screen" id="scr-saved" hidden style="align-items:stretch">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:32px;text-align:center">
+      <div style="width:92px;height:92px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:flex;align-items:center;justify-content:center">
+        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h1>บันทึกเรียบร้อย</h1>
+      <p class="muted" style="margin:0">ตอนนี้เก็บไว้ในเครื่องนี้ (เฟส 3 จะส่งเข้า Google Sheet ด้วย)</p>
+    </div>
+    <div class="card" id="savedCard"></div>
+    <label class="btn accent block" for="fileCam">นับรอบถัดไป</label>
+    <button class="btn block" type="button" data-go="home">กลับหน้าหลัก</button>
+  </section>
+
+  <!-- ===== 5. History ===== -->
+  <section class="screen" id="scr-history" hidden>
+    <h1>ประวัติการนับ</h1>
+    <div class="filters" id="histFilters">
+      <button type="button" data-f="today" class="on">วันนี้</button>
+      <button type="button" data-f="7d">7 วัน</button>
+      <button type="button" data-f="all">ทั้งหมด</button>
+    </div>
+    <div class="tiles">
+      <div class="card"><div class="muted small">ยอดรวม</div><div style="font-size:22px;font-weight:700" id="histTotal">0.00 ฿</div></div>
+      <div class="card"><div class="muted small">นับไป / เหรียญ</div><div style="font-size:22px;font-weight:700" id="histCount">0 ครั้ง</div></div>
+    </div>
+    <div class="card">
+      <h2 style="margin-bottom:6px">แยกตามชนิดเหรียญ</h2>
+      <table class="sumtable"><thead><tr><th>ชนิด</th><th class="r">จำนวน</th><th class="r">รวม (฿)</th></tr></thead><tbody id="histTypes"></tbody></table>
+    </div>
+    <div class="list" id="histList"></div>
+  </section>
+
+  <!-- ===== 6. Settings ===== -->
+  <section class="screen" id="scr-settings" hidden>
+    <h1>ตั้งค่า</h1>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <h2>บัญชี</h2>
+      <div class="kv"><span>อีเมล</span><span id="accEmail">–</span></div>
+      <div class="kv"><span>เครดิต</span><span id="accCredits">–</span></div>
+      <button class="btn block" type="button" data-go="topup">เติมเครดิต / ประวัติเครดิต</button>
+      <button class="btn block" type="button" id="adminBtn" data-go="admin" hidden>หน้าแอดมิน</button>
+      <button class="btn danger block" type="button" id="logoutBtn">ออกจากระบบ</button>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:12px">
+      <h2>ผู้นับ</h2>
+      <div class="field"><label for="setName">ชื่อผู้นับ</label><input type="text" id="setName" placeholder="เช่น สมชาย"></div>
+      <div class="field"><label for="setBranch">สาขา / จุดที่นับ</label><input type="text" id="setBranch" placeholder="เช่น สาขา 1"></div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <h2>ชนิดเหรียญ</h2>
+      <div class="field"><label for="setMode">นับเหรียญแบบ</label>
+        <select id="setMode"><option value="mixed">ปนหลายชนิด (แยกอัตโนมัติ)</option><option value="b10">เฉพาะ 10 บาท</option><option value="b5">เฉพาะ 5 บาท</option><option value="b2">เฉพาะ 2 บาท</option><option value="b1">เฉพาะ 1 บาท</option><option value="s50">เฉพาะ 50 สตางค์</option><option value="s25">เฉพาะ 25 สตางค์</option></select></div>
+      <label class="switch"><span><b>มีเหรียญ 2 บาทรุ่นเก่า (สีเงิน)</b><br><span class="muted small">เปิดเมื่อมีเหรียญนี้ปน</span></span><input type="checkbox" id="setOld2"></label>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <h2>เน้นอะไร</h2>
+      <div class="field"><label for="setFocus">รูปแบบการนับ</label>
+        <select id="setFocus"><option value="fast">เน้นเร็ว: เจอวงกลมนับทันที ถามน้อยที่สุด</option><option value="balanced">สมดุล (แนะนำ)</option><option value="precise">เน้นแม่นยำ: ไม่แน่ใจให้ถามก่อนทุกครั้ง</option></select></div>
+      <label class="switch"><span><b>นับทุกวงกลมที่เจอ</b><br><span class="muted small">รวมเหรียญหมองหรือสีกลืนกับผ้า</span></span><input type="checkbox" id="setCircles"></label>
+      <label class="switch"><span><b>ปรับแสงและเงาอัตโนมัติ</b><br><span class="muted small">ช่วยเมื่อรูปมืด มีเงา หรือแสงไม่เท่ากัน</span></span><input type="checkbox" id="setLight"></label>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <h2>เรียนรู้จากที่แก้ไว้</h2>
+      <label class="switch"><span><b>ใช้ข้อมูลที่เรียนรู้ช่วยแยกชนิด</b><br><span class="muted small">เก็บจากเหรียญที่คุณแก้และยืนยันทุกครั้งที่กดบันทึก</span></span><input type="checkbox" id="setLearn"></label>
+      <p class="muted small" style="margin:0" id="learnInfo"></p>
+      <button class="btn danger block" type="button" id="clearLearn">ล้างข้อมูลที่เรียนรู้</button>
+    </div>
+    <div class="card">
+      <h2>ขนาดอ้างอิง</h2>
+      <p class="muted small" style="margin:6px 0 10px" id="calInfo"></p>
+      <button class="btn block" type="button" id="clearCal">ล้างการปรับเทียบขนาด</button>
+    </div>
+    <details class="card">
+      <summary>ตั้งค่าการตรวจจับ (สำหรับจูนระบบ)</summary>
+      <div class="grid2">
+        <div class="field"><label for="setBg">วิธีแยกเหรียญจากพื้น</label>
+          <select id="setBg"><option value="color">เทียบกับสีผ้า (อัตโนมัติ แนะนำ)</option><option value="dark">พื้นสีดำ (ใช้ความสว่าง)</option><option value="light">พื้นสีขาว (ใช้ความสว่าง)</option></select></div>
+        <div class="field"><label for="setAuto">ระดับการแยก</label>
+          <select id="setAuto"><option value="1">อัตโนมัติ</option><option value="0">กำหนดเอง</option></select></div>
+        <div class="field"><label for="setThr">ระดับที่ใช้แยก: <span id="thrVal"></span></label><input id="setThr" type="range" min="5" max="250"><span class="muted small">ใช้เมื่อเลือก "กำหนดเอง"</span></div>
+        <div class="field"><label for="setMinD">ขนาดเหรียญเล็กสุด (พิกเซล): <span id="minDVal"></span></label><input id="setMinD" type="range" min="10" max="200"></div>
+        <div class="field"><label for="setSat">ความอิ่มสีที่ถือว่าไม่ใช่สีเงิน: <span id="satVal"></span></label><input id="setSat" type="range" min="0.05" max="0.5" step="0.01"></div>
+        <div class="field"><label for="setTol">ขนาดคลาดได้ไม่เกิน (มม.): <span id="tolVal"></span></label><input id="setTol" type="range" min="0.3" max="2" step="0.1"></div>
+        <label class="switch"><span>แสดงภาพขาวดำที่ระบบเห็น</span><input type="checkbox" id="setMask"></label>
+        <button class="btn" type="button" id="testBtn">ลองกับรูปทดสอบจำลอง</button>
+      </div>
+    </details>
+    <div class="card">
+      <h2>ข้อมูลในเครื่อง</h2>
+      <p class="muted small" style="margin:6px 0 10px">ประวัติการนับเก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น</p>
+      <button class="btn danger block" type="button" id="clearHist">ล้างประวัติทั้งหมด</button>
+    </div>
+  </section>
+
+  <!-- ===== Sign in ===== -->
+  <section class="screen" id="scr-login" hidden>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:36px;text-align:center">
+      <div class="brand"><svg width="96" height="96" viewBox="0 0 120 120" role="img" aria-label="โลโก้ยิ้มนับ"><ellipse cx="60" cy="102" rx="38" ry="11" fill="#B9780C"/><rect x="22" y="94" width="76" height="8" fill="#B9780C"/><ellipse cx="60" cy="94" rx="38" ry="11" fill="#F2B33D"/><ellipse cx="60" cy="88" rx="38" ry="11" fill="#B9780C"/><rect x="22" y="80" width="76" height="8" fill="#B9780C"/><ellipse cx="60" cy="80" rx="38" ry="11" fill="#F2B33D"/><ellipse cx="60" cy="53" rx="42" ry="27" fill="#B9780C"/><ellipse cx="60" cy="46" rx="42" ry="27" fill="#F2B33D"/><ellipse cx="60" cy="46" rx="34" ry="20" fill="none" stroke="#FFD978" stroke-width="2.5"/><circle cx="48" cy="41" r="4.2" fill="#14202B"/><circle cx="72" cy="41" r="4.2" fill="#14202B"/><path d="M47 51 Q60 61 73 51" fill="none" stroke="#14202B" stroke-width="5.5" stroke-linecap="round"/></svg></div>
+      <h1 style="font-size:30px">ยิ้มนับ</h1>
+      <p class="muted" style="margin:0">นับเหรียญจากรูปถ่ายในไม่กี่วินาที<br>สมาชิกใหม่รับฟรี 1,000 เครดิต (นับได้ 100 รูป)</p>
+    </div>
+    <div class="card" id="loginStep1" style="display:flex;flex-direction:column;gap:12px">
+      <div class="field"><label for="loginEmail">อีเมล</label><input type="email" id="loginEmail" autocomplete="email" inputmode="email" placeholder="name@example.com"></div>
+      <button class="btn primary block" type="button" id="loginSend">ส่งรหัสเข้าสู่ระบบ</button>
+      <p class="muted small" style="margin:0">ระบบส่งรหัส 6 หลักไปที่อีเมล ไม่ต้องตั้งรหัสผ่าน</p>
+    </div>
+    <div class="card" id="loginStep2" hidden style="display:flex;flex-direction:column;gap:12px">
+      <p style="margin:0">ส่งรหัสไปที่ <b id="loginSentTo"></b> แล้ว ดูในกล่องจดหมาย (หรือโฟลเดอร์สแปม)</p>
+      <div class="field"><label for="loginCode">รหัส 6 หลัก</label><input type="text" id="loginCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+      <button class="btn primary block" type="button" id="loginVerify">เข้าสู่ระบบ</button>
+      <button class="btn block" type="button" id="loginBack">เปลี่ยนอีเมล / ขอรหัสใหม่</button>
+    </div>
+    <p class="muted small" style="margin:0;text-align:center">ระบบเก็บอีเมล ยอดเครดิต และสรุปผลการนับ (ไม่เก็บรูปถ่าย)</p>
+  </section>
+
+  <!-- ===== Top-up ===== -->
+  <section class="screen" id="scr-topup" hidden>
+    <div class="topbar">
+      <button class="icon-btn plain" type="button" data-go="home" aria-label="กลับหน้าหลัก"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h1>เติมเครดิต</h1>
+    </div>
+    <div class="hero"><span class="lbl">เครดิตคงเหลือ</span><span class="big" id="topCredits">–</span><span class="lbl" id="topSub"></span></div>
+    <div class="list" id="pkgList"></div>
+    <div class="banner info">ระบบจ่ายเงินอัตโนมัติด้วย QR พร้อมเพย์กำลังจะเปิด ตอนนี้ติดต่อแอดมินพร้อมแจ้งอีเมล&nbsp;<b id="myEmail"></b>&nbsp;แอดมินจะเติมเครดิตให้</div>
+    <h2>ประวัติเครดิต</h2>
+    <div class="list" id="ledgerList"></div>
+  </section>
+
+  <!-- ===== Admin ===== -->
+  <section class="screen" id="scr-admin" hidden>
+    <div class="topbar">
+      <button class="icon-btn plain" type="button" data-go="settings" aria-label="กลับหน้าตั้งค่า"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h1>แอดมิน: เครดิตผู้ใช้</h1>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <div class="field"><label for="admQ">ค้นหาผู้ใช้ด้วยอีเมล</label><input type="text" id="admQ" placeholder="พิมพ์บางส่วนของอีเมล หรือเว้นว่างเพื่อดูล่าสุด"></div>
+      <button class="btn block" type="button" id="admSearch">ค้นหา</button>
+    </div>
+    <div class="card" id="admGrantCard" hidden style="display:flex;flex-direction:column;gap:10px">
+      <div class="kv"><span>ผู้ใช้</span><b id="admSel"></b></div>
+      <div class="kv"><span>เครดิตตอนนี้</span><span id="admSelCredits"></span></div>
+      <div class="field"><label for="admAmount">จำนวนเครดิต</label><input type="text" id="admAmount" inputmode="numeric" placeholder="เช่น 1100"></div>
+      <div class="field"><label for="admNote">เหตุผล (เห็นในประวัติของผู้ใช้)</label><input type="text" id="admNote" placeholder="เช่น โอนเงิน 99 บาท 14 พ.ย."></div>
+      <div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <button class="btn primary" type="button" id="admAdd">เพิ่มเครดิต</button>
+        <button class="btn danger" type="button" id="admTake">หักเครดิต</button>
+      </div>
+    </div>
+    <div class="list" id="admUsers"></div>
+    <p class="muted small" style="margin:0">ทุกการเพิ่มหรือหักเครดิตบันทึกในแท็บ ledger ของ Google Sheet พร้อมอีเมลแอดมินที่ทำรายการ</p>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <button type="button" data-go="home" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>หน้าหลัก</button>
+    <button type="button" data-go="history" data-tab="history"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>ประวัติ</button>
+    <button type="button" data-go="settings" data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>ตั้งค่า</button>
+  </nav>
+
+  <div class="actionbar" id="resultBar" hidden>
+    <div class="in">
+      <label class="btn" for="fileCam">ถ่ายใหม่</label>
+      <button class="btn primary" type="button" id="saveBtn">ยืนยันและบันทึก</button>
+    </div>
+  </div>
 </div>
-<script>location.replace("https://script.google.com/macros/s/AKfycbzy4U1musNIVbEw8p8qwv62Qcwp9MwZ2VPjvPoPggXzbrWTdV5zUSumryNCdy-lOn-B/exec");</script>
-</body>
+
+<!-- coin / add-coin sheet -->
+<dialog class="sheet" id="sheet">
+  <div class="sheet-in">
+    <div class="grab"></div>
+    <div class="row between" style="align-items:flex-start">
+      <div><h2 id="shTitle" style="font-size:20px">เหรียญนี้คือ?</h2><div class="muted small" id="shInfo"></div></div>
+      <span class="pill bad" id="shGuess" hidden></span>
+    </div>
+    <div class="types" id="shTypes"></div>
+    <div id="shExtra" style="display:flex;flex-direction:column;gap:8px"></div>
+    <button class="btn block" type="button" id="shCancel" autofocus>ยกเลิก</button>
+  </div>
+</dialog>
+
+<!-- confirm dialog -->
+<dialog class="center" id="ask">
+  <h2 id="askTitle" style="font-size:19px"></h2>
+  <p class="muted" id="askText" style="margin:8px 0 14px"></p>
+  <div id="askBtns" style="display:flex;flex-direction:column;gap:8px"></div>
+</dialog>
+
+<!-- history detail -->
+<dialog class="center" id="histDlg">
+  <div id="histDetail"></div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+    <button class="btn danger" type="button" id="histDel">ลบรายการนี้</button>
+    <button class="btn" type="button" id="histClose">ปิด</button>
+  </div>
+</dialog>
+
+<div id="busy" hidden><div class="box"><span class="spin"></span><span id="busyText">กำลังนับเหรียญ…</span></div></div>
+<div id="toast" hidden></div>
+
+<script>
+// Coin vision engine: finds coins in a photo and guesses their type.
+// Plain JavaScript (no external library), so the app is ready the moment it opens.
+// No UI code here, so the same file works in the Google Apps Script version.
+const Vision = (() => {
+  const SPECS = [
+    {id: 'b10',   name: '10 บาท',       short: '10',  mm: 26,    metal: 'twotone', val: 10,   color: '#F2C14E'},
+    {id: 'b5',    name: '5 บาท',        short: '5',   mm: 24,    metal: 'silver',  val: 5,    color: '#7FC8F8'},
+    {id: 'b2',    name: '2 บาท',        short: '2',   mm: 21.75, metal: 'gold',    val: 2,    color: '#F59E42'},
+    {id: 'b2old', name: '2 บาท (เก่า)', short: '2',   mm: 22,    metal: 'silver',  val: 2,    color: '#E58FE5'},
+    {id: 'b1',    name: '1 บาท',        short: '1',   mm: 20,    metal: 'silver',  val: 1,    color: '#FFFFFF'},
+    {id: 's50',   name: '50 สต.',       short: '50ส', mm: 18,    metal: 'copper',  val: 0.5,  color: '#B8E986'},
+    {id: 's25',   name: '25 สต.',       short: '25ส', mm: 16,    metal: 'copper',  val: 0.25, color: '#9EE6D8'}
+  ];
+  const METAL_TH = {silver: 'เงิน', gold: 'ทอง', copper: 'ทองแดง', twotone: 'สองสี'};
+  let NORM_FLOOR = 20, RF_MIN = 1e9, VERIFY = 0.75, RIM_BYPASS = 2, SPREAD_MAD = true, CORE_YD = 8, CORE_COV = 0.5, TWO_TONE = 6;
+  const MAX_SIDE = 1000;   // photos are analysed at this size: plenty for coins, much faster than full size
+
+  function load() { return Promise.resolve(); }
+
+  // ---------- image helpers (all on flat typed arrays, w x h) ----------
+  function boxBlur(src, w, h, r) {
+    if (r < 1) return Float32Array.from(src);
+    const tmp = new Float32Array(w * h), out = new Float32Array(w * h), win = 2 * r + 1;
+    for (let y = 0; y < h; y++) {
+      const row = y * w; let acc = 0;
+      for (let x = -r; x <= r; x++) acc += src[row + Math.min(w - 1, Math.max(0, x))];
+      for (let x = 0; x < w; x++) {
+        tmp[row + x] = acc / win;
+        acc += src[row + Math.min(w - 1, x + r + 1)] - src[row + Math.max(0, x - r)];
+      }
+    }
+    for (let x = 0; x < w; x++) {
+      let acc = 0;
+      for (let y = -r; y <= r; y++) acc += tmp[Math.min(h - 1, Math.max(0, y)) * w + x];
+      for (let y = 0; y < h; y++) {
+        out[y * w + x] = acc / win;
+        acc += tmp[Math.min(h - 1, y + r + 1) * w + x] - tmp[Math.max(0, y - r) * w + x];
+      }
+    }
+    return out;
+  }
+  // grow (dilate) or shrink (erode) a 0/1 mask by r pixels
+  function morph(mask, w, h, r, grow) {
+    const f = boxBlur(mask, w, h, r), out = new Uint8Array(w * h);
+    for (let i = 0; i < w * h; i++) out[i] = grow ? (f[i] > 0.001 ? 1 : 0) : (f[i] > 0.999 ? 1 : 0);
+    return out;
+  }
+  // pixels reachable from the photo edge without crossing a wall
+  function floodOutside(wall, w, h) {
+    const out = new Uint8Array(w * h), q = new Int32Array(w * h); let qh = 0, qt = 0;
+    const push = (i) => { if (!out[i] && !wall[i]) { out[i] = 1; q[qt++] = i; } };
+    for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); }
+    for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
+    while (qh < qt) {
+      const i = q[qh++], x = i % w;
+      if (x > 0) push(i - 1); if (x < w - 1) push(i + 1);
+      if (i >= w) push(i - w); if (i < w * (h - 1)) push(i + w);
+    }
+    return out;
+  }
+  // connected regions of a 0/1 mask, with area, centre and bounding box
+  function label(mask, w, h) {
+    const lab = new Int32Array(w * h), q = new Int32Array(w * h), comps = [];
+    for (let s0 = 0; s0 < w * h; s0++) {
+      if (!mask[s0] || lab[s0]) continue;
+      const id = comps.length + 1; let qh = 0, qt = 0; q[qt++] = s0; lab[s0] = id;
+      let area = 0, sx = 0, sy = 0, x0 = w, y0 = h, x1 = 0, y1 = 0;
+      while (qh < qt) {
+        const i = q[qh++], x = i % w, y = (i / w) | 0;
+        area++; sx += x; sy += y;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        if (x > 0 && mask[i - 1] && !lab[i - 1]) { lab[i - 1] = id; q[qt++] = i - 1; }
+        if (x < w - 1 && mask[i + 1] && !lab[i + 1]) { lab[i + 1] = id; q[qt++] = i + 1; }
+        if (y > 0 && mask[i - w] && !lab[i - w]) { lab[i - w] = id; q[qt++] = i - w; }
+        if (y < h - 1 && mask[i + w] && !lab[i + w]) { lab[i + w] = id; q[qt++] = i + w; }
+      }
+      comps.push({id, area, cx: sx / area, cy: sy / area, x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1});
+    }
+    return {lab, comps};
+  }
+  // distance from every mask pixel to the nearest non-mask pixel
+  function distTransform(mask, w, h) {
+    const d = new Float32Array(w * h), D = 1.4142;
+    for (let i = 0; i < w * h; i++) d[i] = mask[i] ? 1e9 : 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x; if (!d[i]) continue;
+      let v = (x === 0 || y === 0 || x === w - 1 || y === h - 1) ? 1 : d[i];
+      if (x > 0) v = Math.min(v, d[i - 1] + 1);
+      if (y > 0) { v = Math.min(v, d[i - w] + 1); if (x > 0) v = Math.min(v, d[i - w - 1] + D); if (x < w - 1) v = Math.min(v, d[i - w + 1] + D); }
+      d[i] = v;
+    }
+    for (let y = h - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) {
+      const i = y * w + x; if (!d[i]) continue;
+      let v = d[i];
+      if (x < w - 1) v = Math.min(v, d[i + 1] + 1);
+      if (y < h - 1) { v = Math.min(v, d[i + w] + 1); if (x < w - 1) v = Math.min(v, d[i + w + 1] + D); if (x > 0) v = Math.min(v, d[i + w - 1] + D); }
+      d[i] = v;
+    }
+    return d;
+  }
+  function otsuCentral(d, W, H) {
+    const h = new Float64Array(256); let n = 0;
+    for (let y = Math.floor(H * 0.2); y < H * 0.8; y += 2) {
+      for (let x = Math.floor(W * 0.15); x < W * 0.85; x += 2) { h[d[y * W + x]]++; n++; }
+    }
+    let sum = 0; for (let i = 0; i < 256; i++) sum += i * h[i];
+    let sB = 0, wB = 0, best = 0, thr = 60;
+    for (let t = 0; t < 256; t++) {
+      wB += h[t]; if (!wB) continue;
+      const wF = n - wB; if (!wF) break;
+      sB += t * h[t];
+      const mB = sB / wB, mF = (sum - sB) / wF, v = wB * wF * (mB - mF) * (mB - mF);
+      if (v > best) { best = v; thr = t; }
+    }
+    return thr;
+  }
+  const LIN = new Float32Array(256);
+  for (let i = 0; i < 256; i++) { const v = i / 255; LIN[i] = v > 0.04045 ? Math.pow((v + 0.055) / 1.055, 2.4) : v / 12.92; }
+  const fLab = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+
+  // ---------- detection ----------
+  // work: canvas with the photo. s: settings {bg, autoThr, thr, minD, circles, light, focus}
+  function detect(work, s) {
+    const t0 = performance.now(), ms = {};
+    // small photos are enlarged too: coins then have the size every step below is tuned for
+    const W = work.width, H = work.height, k = MAX_SIDE / Math.max(W, H);
+    const w = Math.round(W * k), h = Math.round(H * k), n = w * h;
+    const can = document.createElement('canvas'); can.width = w; can.height = h;
+    const cx = can.getContext('2d', {willReadFrequently: true});
+    cx.drawImage(work, 0, 0, w, h);
+    const px = cx.getImageData(0, 0, w, h).data;
+    const gray = new Float32Array(n);
+    for (let i = 0; i < n; i++) gray[i] = 0.299 * px[i * 4] + 0.587 * px[i * 4 + 1] + 0.114 * px[i * 4 + 2];
+
+    // 1) how different each pixel is from the mat
+    let dist8 = new Uint8Array(n);
+    const br = Math.max(1, Math.round(w / 450));
+    if (s.bg === 'color') {
+      const Lc = new Float32Array(n), Ac = new Float32Array(n), Bc = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const r = LIN[px[i * 4]], g = LIN[px[i * 4 + 1]], b = LIN[px[i * 4 + 2]];
+        const X = fLab((r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047), Y = fLab(r * 0.2126 + g * 0.7152 + b * 0.0722), Z = fLab((r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883);
+        Lc[i] = 116 * Y - 16; Ac[i] = 500 * (X - Y); Bc[i] = 200 * (Y - Z);
+      }
+      const Lb = boxBlur(Lc, w, h, br), Ab = boxBlur(Ac, w, h, br), Bb = boxBlur(Bc, w, h, br);
+      // mat colour = median colour in the middle of the photo
+      const hist = [new Uint32Array(256), new Uint32Array(256), new Uint32Array(256)]; let cnt = 0;
+      for (let y = Math.floor(h * 0.2); y < h * 0.8; y += 2) for (let x = Math.floor(w * 0.15); x < w * 0.85; x += 2) {
+        const i = y * w + x; cnt++;
+        hist[0][Math.max(0, Math.min(255, Math.round(Lb[i] * 2.55)))]++;
+        hist[1][Math.max(0, Math.min(255, Math.round(Ab[i] + 128)))]++;
+        hist[2][Math.max(0, Math.min(255, Math.round(Bb[i] + 128)))]++;
+      }
+      const med = hist.map((hh) => { let acc = 0; for (let v = 0; v < 256; v++) { acc += hh[v]; if (acc >= cnt / 2) return v; } return 128; });
+      const mL = med[0] / 2.55, mA = med[1] - 128, mB = med[2] - 128;
+      for (let i = 0; i < n; i++) {
+        const dl = (Lb[i] - mL) * 2.55 * 0.35, da = Ab[i] - mA, db = Bb[i] - mB;
+        dist8[i] = Math.min(255, Math.sqrt(dl * dl + da * da + db * db) * 3);
+      }
+    } else {
+      const V = new Float32Array(n);
+      for (let i = 0; i < n; i++) V[i] = Math.max(px[i * 4], px[i * 4 + 1], px[i * 4 + 2]);
+      const Vb = boxBlur(V, w, h, br);
+      for (let i = 0; i < n; i++) dist8[i] = s.bg === 'light' ? 255 - Vb[i] : Vb[i];
+    }
+    const thr = s.autoThr ? otsuCentral(dist8, w, h) : (s.bg === 'light' ? 255 - s.thr : s.thr);
+    let bin = new Uint8Array(n);
+    for (let i = 0; i < n; i++) bin[i] = dist8[i] > thr ? 1 : 0;
+    bin = morph(morph(bin, w, h, 2, false), w, h, 2, true);   // open: remove specks
+    bin = morph(morph(bin, w, h, 1, true), w, h, 1, false);   // close: fill small gaps
+    ms.colour = Math.round(performance.now() - t0);
+
+    // 2) coin-sized regions that do not touch the photo edge (table, wall and labels usually do)
+    const minR = (s.minD / 2) * k;
+    const first = label(bin, w, h);
+    const keepId = new Uint8Array(first.comps.length + 1);
+    first.comps.forEach((c) => {
+      const touches = c.x <= 1 || c.y <= 1 || c.x + c.w >= w - 1 || c.y + c.h >= h - 1;
+      if (!touches && Math.max(c.w, c.h) / 2 >= minR) keepId[c.id] = 1;
+    });
+    const kept = new Uint8Array(n);
+    for (let i = 0; i < n; i++) kept[i] = keepId[first.lab[i]];
+    // fill holes inside a coin (glare, dark pattern) but not the mat showing between coins lying in a ring
+    const singles0 = first.comps.filter((c) => keepId[c.id] && c.w / c.h > 0.8 && c.w / c.h < 1.25);
+    const r0 = singles0.length ? median(singles0.map((c) => (c.w + c.h) / 4)) : 0;
+    const maxHole = r0 ? Math.PI * r0 * r0 * 0.2 : n * 0.001;
+    const out = floodOutside(kept, w, h);
+    const holeMask = new Uint8Array(n);
+    for (let i = 0; i < n; i++) holeMask[i] = !kept[i] && !out[i] ? 1 : 0;
+    const holes = label(holeMask, w, h);
+    const fillId = new Uint8Array(holes.comps.length + 1);
+    holes.comps.forEach((c) => { if (c.area <= maxHole) fillId[c.id] = 1; });
+    const filled = new Uint8Array(n);
+    for (let i = 0; i < n; i++) filled[i] = kept[i] || fillId[holes.lab[i]] ? 1 : 0;
+    const regions = label(filled, w, h);
+
+    const coins = [], blobs = [], multi = [];
+    regions.comps.forEach((c) => {
+      if (Math.max(c.w, c.h) / 2 < minR) return;
+      const d = (c.w + c.h) / 2, aspect = c.w / c.h, fill = c.area / (Math.PI * d * d / 4);
+      if (aspect > 0.8 && aspect < 1.25 && fill > 0.82 && fill < 1.12) {
+        const r = Math.sqrt(c.area / Math.PI);   // a single, separate coin
+        coins.push({x: c.cx, y: c.cy, r, dpx: 2 * r});
+      } else multi.push(c);
+    });
+    // 3) coins that touch: every coin centre is a peak of the distance-to-edge map
+    let ref = coins.length ? median(coins.map((c) => c.r)) : 0;
+    if (multi.length) {
+      const dt = distTransform(filled, w, h);
+      const peaks = [];
+      multi.forEach((m) => {
+        for (let y = Math.max(1, m.y); y < Math.min(h - 1, m.y + m.h); y++) {
+          for (let x = Math.max(1, m.x); x < Math.min(w - 1, m.x + m.w); x++) {
+            const i = y * w + x, v = dt[i];
+            if (v < minR || regions.lab[i] !== m.id) continue;
+            if (v < dt[i - 1] || v < dt[i + 1] || v < dt[i - w] || v < dt[i + w] || v < dt[i - w - 1] || v < dt[i - w + 1] || v < dt[i + w - 1] || v < dt[i + w + 1]) continue;
+            peaks.push({x, y, v, id: m.id});
+          }
+        }
+      });
+      peaks.sort((a, b) => b.v - a.v);
+      if (!ref && peaks.length) ref = peaks[0].v;
+      const keptP = [];
+      peaks.forEach((p) => {
+        if (p.v < ref * 0.6 || p.v > ref * 1.3) return;   // bigger peaks are gaps between coins, not a coin
+        if (keptP.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < Math.max(q.v, p.v) * 1.3)) return;
+        keptP.push(p);
+      });
+      keptP.forEach((p) => { const r = p.v + 1; coins.push({x: p.x, y: p.y, r, dpx: 2 * r, split: true}); });
+      multi.forEach((m) => {
+        if (keptP.some((p) => p.id === m.id)) return;
+        const D = 2 * ref;
+        if (ref && m.w > D * 0.7 && m.w < D * 1.3 && m.h > D * 0.7 && m.h < D * 1.3 && m.area >= Math.PI * ref * ref * 0.55) {
+          // coin-sized but only partly seen (dirty coin, shadow): count it; ask the user only if its shape is off
+          const rr = (m.w + m.h) / 4, round = m.w / m.h > 0.85 && m.w / m.h < 1.18 && Math.abs(rr - ref) < ref * 0.15;
+          coins.push({x: m.x + m.w / 2, y: m.y + m.h / 2, r: rr, dpx: 2 * rr, guess: !round});
+        } else {
+          // warn about a possible pile only when it is at least coin-sized and roughly compact (not a stain or towel edge)
+          const big = m.area >= Math.PI * ref * ref * 0.6 && m.area <= Math.PI * ref * ref * 8;
+          const compact = m.w / m.h > 0.4 && m.w / m.h < 2.5 && m.area / (m.w * m.h) > 0.35;
+          if (!ref || (big && compact)) blobs.push({x: m.x, y: m.y, w: m.w, h: m.h});
+        }
+      });
+    }
+    ms.shapes = Math.round(performance.now() - t0);
+
+    // 4) find coins by their round outline. This works on any surface (towel, wood, table):
+    //    the size most coins share is found first, so specks, glare and wood grain cannot pass as coins.
+    // Which way fits this photo? On a plain mat the colour step finds round coins whose outline is
+    // clearly there; on wood, patterned or busy surfaces it does not, and the outline search takes over.
+    let edge = null, Gf = null, Tf = 0;
+    if (s.circles !== false) {
+      Gf = gradients(boxBlur(gray, w, h, 1), w, h, s.light !== false ? Math.round(Math.min(w, h) / 20) : 0);
+      Tf = percentile(Gf.mag, 0.9) * 0.6;
+      const solidC = coins.filter((c) => !c.guess);
+      const withEdge = solidC.filter((c) => coverage(Gf, w, h, c.x, c.y, c.r, Tf) >= 0.6);
+      const rs = solidC.map((c) => c.r), med = rs.length ? median(rs) : 0;
+      // how much coin sizes differ, measured so that a few odd circles (a coin split badly in a pile) do not count
+      const spread = rs.length ? (SPREAD_MAD ? 1.4826 * median(rs.map((v) => Math.abs(v - med))) / med : Math.sqrt(rs.reduce((a, v) => a + (v - med) ** 2, 0) / rs.length) / med) : 1;
+      // very small "coins" (under 2.2% of the short side; real coins in test photos 3.7% and up) are glare dots on coin rims, not coins: let the outline step decide
+      const colourGood = solidC.length >= 3 && withEdge.length / solidC.length >= 0.85 && spread <= 0.15 && med >= Math.min(w, h) * 0.022;
+      if (s.debug) Object.assign(s.debug, {nSolid: solidC.length, nEdge: withEdge.length, spread, medC: med, minSide: Math.min(w, h)});
+      ms.method = colourGood && !s.edgeFirst ? 'colour' : 'outline';
+      if (ms.method === 'outline') {
+        // coins the colour step found with a real outline tell us the coin size (specks are far too small)
+        const sized = withEdge.filter((c) => c.r >= Math.min(w, h) * 0.03);
+        const hintR = sized.length >= 2 ? median(sized.map((c) => c.r)) : 0;
+        edge = findByEdges(gray, w, h, s, Gf, Tf, hintR, px);
+      }
+    }
+    if (edge && edge.circles.length) {
+      const final = edge.circles.slice();
+      // coins the colour step found that have no outline match yet (weak edge but clear colour)
+      coins.forEach((c) => {
+        if (c.r < edge.lo || c.r > edge.hi) return;
+        if (final.some((f) => Math.hypot(f.x - c.x, f.y - c.y) < (f.r + c.r) * 0.6)) return;
+        if (coverage(edge.G, w, h, c.x, c.y, c.r, edge.T) < 0.5) return;
+        if (rimContrast(px, gray, w, h, c.x, c.y, c.r) < 12) return;   // glare patches are the surface's own colour
+        final.push(c);
+      });
+      coins.length = 0; coins.push(...final);
+      const keep = blobs.filter((b) => {
+        const bx = b.x + b.w / 2, by = b.y + b.h / 2;
+        return Math.max(b.w, b.h) / 2 >= edge.lo && !coins.some((c) => Math.hypot(c.x - bx, c.y - by) < c.r + Math.max(b.w, b.h) / 4);
+      });
+      blobs.length = 0; blobs.push(...keep);
+    } else if (s.circles !== false && coins.length) {
+      const added = findCircles(coins, gray, dist8, thr, w, h, s);
+      if (added.length) {
+        const keep = blobs.filter((b) => !coins.some((c) => Math.hypot(c.x - (b.x + b.w / 2), c.y - (b.y + b.h / 2)) < c.r + Math.max(b.w, b.h) / 2 * 0.5));
+        blobs.length = 0; blobs.push(...keep);
+      }
+    }
+    ms.circles = Math.round(performance.now() - t0);
+    if (s.dedupe !== false) dedupe(coins, s.dedupe || 0.35);
+    // last check for every circle: a real coin has a clear outline nearly all the way round
+    // (measured on 2,400 circles: coins 90-100%, false circles on labels, table edges and cloth folds mostly 40-75%)
+    if (Gf && s.verify !== false) {
+      const need = s.verify || VERIFY;
+      const kept = coins.filter((c) => coverage(Gf, w, h, c.x, c.y, c.r, Tf) >= need);
+      coins.length = 0; coins.push(...kept);
+    }
+
+    // 4a) a circle around only the gold centre of a 10-baht coin (its silver ring blends into a light surface):
+    //     gold inside, a grey ring just outside, and a round edge further out → grow it to the real coin edge
+    if (Gf && s.coreGrow !== false) growCores(coins, px, gray, w, h, Gf, Tf, s.debug);
+
+    // 4b) coin-coloured area that no circle covers (a pile, or coins too blurred to outline): ask the user to look there
+    if (ms.method === 'colour' && coins.length && s.uncovered !== false) {
+      const Rm = median(coins.map((c) => c.r)), cov = new Uint8Array(n);
+      coins.forEach((c) => {
+        const rr = c.r * 1.08;
+        for (let y = Math.max(0, Math.floor(c.y - rr)); y <= Math.min(h - 1, c.y + rr); y++) {
+          for (let x = Math.max(0, Math.floor(c.x - rr)); x <= Math.min(w - 1, c.x + rr); x++) {
+            if ((x - c.x) ** 2 + (y - c.y) ** 2 <= rr * rr) cov[y * w + x] = 1;
+          }
+        }
+      });
+      const left = new Uint8Array(n);
+      for (let i = 0; i < n; i++) left[i] = filled[i] && !cov[i] ? 1 : 0;
+      const rest = label(morph(left, w, h, Math.max(1, Math.round(Rm * 0.15)), false), w, h);   // thin slivers between coins go
+      rest.comps.forEach((c) => {
+        if (c.area < Math.PI * Rm * Rm * 0.45 || c.area > Math.PI * Rm * Rm * 12) return;
+        if (Math.max(c.w, c.h) < Rm * 1.2 || c.w / c.h > 3 || c.h / c.w > 3) return;
+        if (blobs.some((b) => c.cx > b.x && c.cx < b.x + b.w && c.cy > b.y && c.cy < b.y + b.h)) return;
+        blobs.push({x: c.x, y: c.y, w: c.w, h: c.h, uncovered: true});
+      });
+    }
+
+    // 5) colour of the centre and of the ring of every coin (bright glare spots left out)
+    coins.forEach((c) => {
+      c.center = meanColour(px, gray, w, h, c.x, c.y, 0, c.r * 0.42);
+      c.ring = meanColour(px, gray, w, h, c.x, c.y, c.r * 0.68, c.r * 0.88);
+      c.x /= k; c.y /= k; c.r /= k; c.dpx /= k;   // back to the size of the photo on screen
+    });
+    blobs.forEach((b) => { b.x /= k; b.y /= k; b.w /= k; b.h /= k; });
+    coins.sort((a, b) => (Math.round(a.y / 60) - Math.round(b.y / 60)) || (a.x - b.x));
+
+    if (s.debug) Object.assign(s.debug, {dist8, thr, w, h, k});
+    const mask = new ImageData(w, h);
+    for (let i = 0; i < n; i++) { const v = bin[i] ? 255 : 0; mask.data[i * 4] = mask.data[i * 4 + 1] = mask.data[i * 4 + 2] = v; mask.data[i * 4 + 3] = 255; }
+    ms.total = Math.round(performance.now() - t0);
+    return {coins, blobs, mask, thr: s.bg === 'light' ? 255 - thr : thr, ms};
+  }
+
+  // ---------- outline (edge) based coin finder ----------
+  function gradients(g, w, h, normR) {
+    const local = normR ? boxBlur(g, w, h, normR) : null, n = w * h;
+    const gx = new Float32Array(n), gy = new Float32Array(n), mag = new Float32Array(n);
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+      const i = y * w + x;
+      const sx = g[i - w + 1] + 2 * g[i + 1] + g[i + w + 1] - g[i - w - 1] - 2 * g[i - 1] - g[i + w - 1];
+      const sy = g[i + w - 1] + 2 * g[i + w] + g[i + w + 1] - g[i - w - 1] - 2 * g[i - w] - g[i - w + 1];
+      const norm = local ? 100 / Math.max(NORM_FLOOR, local[i]) : 1;   // shadows and bright spots count the same
+      gx[i] = sx; gy[i] = sy; mag[i] = Math.hypot(sx, sy) * norm;
+    }
+    return {gx, gy, mag};
+  }
+  function percentile(arr, p) {
+    const sample = [];
+    for (let i = 0; i < arr.length; i += 7) sample.push(arr[i]);
+    sample.sort((a, b) => a - b);
+    return sample[Math.floor(sample.length * p)] || 1;
+  }
+  // share of the circle (48 directions) that has a strong edge pointing from the centre outwards
+  function coverage(G, w, h, x, y, r, T) {
+    let hits = 0;
+    for (let a = 0; a < 48; a++) {
+      const ca = Math.cos(a * Math.PI / 24), sa = Math.sin(a * Math.PI / 24);
+      for (const dr of [0, -1, 1, -2, 2]) {
+        const xx = Math.round(x + ca * (r + dr)), yy = Math.round(y + sa * (r + dr));
+        if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+        const i = yy * w + xx;
+        if (G.mag[i] < T) continue;
+        const m = Math.hypot(G.gx[i], G.gy[i]) || 1;
+        if (Math.abs(G.gx[i] * ca + G.gy[i] * sa) / m >= 0.7) { hits++; break; }
+      }
+    }
+    return hits / 48;
+  }
+  function findByEdges(gray, w, h, s, G, T, hintR, px) {
+    // search at half size (fast), then measure each coin precisely at full analysis size
+    const w2 = w >> 1, h2 = h >> 1, g2 = new Float32Array(w2 * h2);
+    for (let y = 0; y < h2; y++) for (let x = 0; x < w2; x++) {
+      const i = (2 * y) * w + 2 * x;
+      g2[y * w2 + x] = (gray[i] + gray[i + 1] + gray[i + w] + gray[i + w + 1]) / 4;
+    }
+    const minSide = Math.min(w2, h2);
+    const light = s.light !== false;
+    const G2 = gradients(boxBlur(g2, w2, h2, 1), w2, h2, light ? Math.round(minSide / 20) : 0);
+    const T2 = percentile(G2.mag, 0.9);
+    const ex = [], ey = [], ux = [], uy = [];
+    for (let i = 0; i < w2 * h2; i++) {
+      if (G2.mag[i] < T2) continue;
+      const m = Math.hypot(G2.gx[i], G2.gy[i]) || 1;
+      ex.push(i % w2); ey.push((i / w2) | 0); ux.push(G2.gx[i] / m); uy.push(G2.gy[i] / m);
+    }
+    const rmin = Math.max(5, minSide / 45), rmax = minSide / 5;
+    const radii = [];
+    for (let r = rmin; r <= rmax; r *= 1.08) radii.push(Math.round(r));
+    const need = s.focus === 'fast' ? 0.55 : s.focus === 'precise' ? 0.68 : 0.6;
+    const acc = new Float32Array(w2 * h2);
+    let cands = [];
+    [...new Set(radii)].forEach((r) => {
+      acc.fill(0);
+      for (let e = 0; e < ex.length; e++) {
+        let x = Math.round(ex[e] + ux[e] * r), y = Math.round(ey[e] + uy[e] * r);
+        if (x >= 0 && y >= 0 && x < w2 && y < h2) acc[y * w2 + x]++;
+        x = Math.round(ex[e] - ux[e] * r); y = Math.round(ey[e] - uy[e] * r);
+        if (x >= 0 && y >= 0 && x < w2 && y < h2) acc[y * w2 + x]++;
+      }
+      const a = boxBlur(acc, w2, h2, 1), floor = 0.12 * 2 * Math.PI * r / 3;
+      const local = [];
+      for (let y = 2; y < h2 - 2; y += 2) for (let x = 2; x < w2 - 2; x += 2) {
+        const v = a[y * w2 + x]; if (v < floor) continue;
+        let isMax = true;
+        for (let dy = -2; dy <= 2 && isMax; dy++) for (let dx = -2; dx <= 2; dx++) { if (a[(y + dy) * w2 + x + dx] > v) { isMax = false; break; } }
+        if (isMax) local.push({x, y, v});
+      }
+      local.sort((p, q) => q.v - p.v);
+      local.slice(0, 400).forEach((p) => {
+        const cov = coverage(G2, w2, h2, p.x, p.y, r, T2 * 0.6);
+        if (cov >= need) cands.push({x: p.x, y: p.y, r, cov});
+      });
+    });
+    if (!cands.length) return null;
+    // 1) the coin size of this photo: take the clean circles that are not inside a bigger clean circle
+    //    (pattern on a coin, its inner ring and glare spots all sit inside the coin's own outline)
+    // a 10-baht coin's gold centre often has a sharper edge than the silver rim: when a clear circle has a
+    // wider circle around it with the same centre, that wider one is the real coin edge
+    const outerOf = (c, minCov) => {
+      let best = null;
+      cands.forEach((o) => {
+        if (o.r < c.r * 1.12 || o.r > c.r * 1.8 || o.cov < minCov) return;
+        if (Math.hypot(o.x - c.x, o.y - c.y) > Math.max(2.5, c.r * 0.15)) return;
+        if (!best || o.cov > best.cov) best = o;
+      });
+      return best;
+    };
+    const strong = cands.filter((c) => c.cov >= 0.85).map((c) => outerOf(c, 0.55) || c).sort((p, q) => q.r - p.r || q.cov - p.cov);
+    const top = [];
+    strong.forEach((c) => { if (!top.some((k) => Math.hypot(k.x - c.x, k.y - c.y) < k.r * 0.95)) top.push(c); });
+    if (!top.length && !hintR) return null;
+    let R;
+    if (hintR) {   // the colour step's size is only rough (colour spreads into the shadow): refine it from clean outlines
+      const near = top.filter((c) => c.r >= hintR / 2 * 0.65 && c.r <= hintR / 2 * 1.3);
+      const rsN = near.map((c) => c.r).sort((p, q) => p - q);
+      R = rsN.length >= 2 ? rsN[Math.floor((rsN.length - 1) * 0.75)] : hintR / 2;
+    } else {   // upper quarter: the outer rim, even when on some coins only an inner ring was clear
+      const rsTop = top.map((c) => c.r).sort((p, q) => p - q);
+      R = rsTop[Math.floor((rsTop.length - 1) * 0.75)];
+    }
+    if (s.debug) { s.debug.cands = cands; s.debug.top = top; s.debug.R = R; }
+    const fixed = s.mode && s.mode !== 'mixed';
+    const lo2 = fixed ? R * 0.8 : R * 0.6, hi2 = fixed ? R * 1.2 : R * 1.45;
+    // 2) circles of a believable size, cleanest first; a bigger circle with the same centre
+    //    replaces a smaller one (outer edge of a coin beats its inner ring)
+    const inBand = cands.map((c) => { const o = outerOf(c, c.r < lo2 ? 0.5 : 0.6); return o && o.r <= hi2 ? o : c; })
+      .filter((c) => c.r >= lo2 && c.r <= hi2).sort((p, q) => q.cov - p.cov || q.r - p.r);
+    const good = [];
+    inBand.forEach((c) => {
+      const i = good.findIndex((k) => Math.hypot(k.x - c.x, k.y - c.y) < Math.max(k.r * 0.9, c.r * 0.9, (k.r + c.r) * 0.6));
+      if (i < 0) { good.push(c); return; }
+      const k = good[i];
+      if (Math.hypot(k.x - c.x, k.y - c.y) < k.r * 0.3 && c.r > k.r * 1.2 && c.cov >= need) good[i] = c;
+    });
+    // measure each coin precisely at full size
+    const circles = good.map((c) => {
+      let best = {cov: -1};
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+        for (let rr = Math.round(c.r * 2 * 0.93); rr <= Math.round(c.r * 2 * 1.07); rr++) {
+          const cov = coverage(G, w, h, c.x * 2 + 1 + dx, c.y * 2 + 1 + dy, rr, T);
+          if (cov > best.cov) best = {cov, x: c.x * 2 + 1 + dx, y: c.y * 2 + 1 + dy, r: rr};
+        }
+      }
+      const out = {x: best.x, y: best.y, r: best.r, dpx: 2 * best.r, edgeCov: best.cov, outline: true};
+      if (s.debug && px) (s.debug.first = s.debug.first || []).push(rimContrast(px, gray, w, h, out.x, out.y, out.r));
+      return out;
+    });
+    // second pass at the known coin size, allowing fainter edges: finds coins lying on a low-contrast
+    // part of the surface (silver rim on light wood). Knowing the exact size keeps false circles out.
+    const Rf = circles.length >= RF_MIN ? median(circles.map((c) => c.r)) : Math.max(R * 2, circles.length ? median(circles.map((c) => c.r)) : 0);
+    if (fixed || circles.length) circles.push(...rescanAtSize(G, w, h, Rf, circles, s, fixed, px, gray));
+    return {circles, G, T, lo: lo2 * 2, hi: hi2 * 2};
+  }
+
+  // share of the ring just outside circle c that is covered by coins already found (c sits in a pile)
+  function crowd(list, c) {
+    let hit = 0;
+    for (let a = 0; a < 32; a++) {
+      const x = c.x + Math.cos(a * Math.PI / 16) * c.r * 1.25, y = c.y + Math.sin(a * Math.PI / 16) * c.r * 1.25;
+      if (list.some((o) => o !== c && Math.hypot(o.x - x, o.y - y) < o.r)) hit++;
+    }
+    return hit / 32;
+  }
+
+  // when only an inner ring was clear, grow the circle to the coin's real outer rim
+  // (the widest circle up to 1.35x that still has a clear outline most of the way round)
+  function expandToRim(G, w, h, list, T) {
+    list.forEach((c) => {
+      let bestR = c.r;
+      for (let rr = Math.round(c.r * 1.06); rr <= Math.round(c.r * 1.35); rr++) {
+        let best = 0;
+        for (let dy = -2; dy <= 2; dy += 2) for (let dx = -2; dx <= 2; dx += 2) best = Math.max(best, coverage(G, w, h, c.x + dx, c.y + dy, rr, T));
+        if (best >= 0.62) bestR = rr;
+      }
+      if (bestR > c.r) { c.r = bestR; c.dpx = 2 * bestR; c.grown = true; }
+    });
+  }
+
+  // colour difference between a coin's rim (just inside the circle) and the surface just outside it
+  function rimContrast(px, gray, w, h, x, y, r) {
+    const a = rgb2lab(meanColour(px, gray, w, h, x, y, r * 0.72, r * 0.92));
+    const b = rgb2lab(meanColour(px, gray, w, h, x, y, r * 1.1, r * 1.3));
+    return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  }
+  function rescanAtSize(G, w, h, Rf, have, s, fixed, px, gray) {
+    const n = w * h, Tlow = percentile(G.mag, 0.75), acc = new Float32Array(n);
+    const r0 = Math.round(Rf * 0.85), r1 = Math.round(Rf * 1.12);
+    for (let i = 0; i < n; i++) {
+      if (G.mag[i] < Tlow) continue;
+      const x = i % w, y = (i / w) | 0, m = Math.hypot(G.gx[i], G.gy[i]) || 1, ux = G.gx[i] / m, uy = G.gy[i] / m;
+      for (let rr = r0; rr <= r1; rr += 2) {
+        let px = Math.round(x + ux * rr), py = Math.round(y + uy * rr);
+        if (px >= 0 && py >= 0 && px < w && py < h) acc[py * w + px]++;
+        px = Math.round(x - ux * rr); py = Math.round(y - uy * rr);
+        if (px >= 0 && py >= 0 && px < w && py < h) acc[py * w + px]++;
+      }
+    }
+    const a = boxBlur(acc, w, h, 2), peaks = [];
+    for (let y = 4; y < h - 4; y += 2) for (let x = 4; x < w - 4; x += 2) {
+      const v = a[y * w + x]; if (v < 1) continue;
+      let isMax = true;
+      for (let dy = -4; dy <= 4 && isMax; dy += 2) for (let dx = -4; dx <= 4; dx += 2) { if (a[(y + dy) * w + x + dx] > v) { isMax = false; break; } }
+      if (isMax) peaks.push({x, y, v});
+    }
+    peaks.sort((p, q) => q.v - p.v);
+    const need = s.focus === 'fast' ? 0.45 : s.focus === 'precise' ? 0.6 : 0.5;
+    const Tv = percentile(G.mag, 0.9) * 0.6;
+    const found = [], all = have.slice();
+    for (const p of peaks.slice(0, 300)) {
+      if (all.some((c) => Math.hypot(c.x - p.x, c.y - p.y) < (c.r + Rf) * 0.8)) continue;
+      let best = {cov: -1};
+      for (let dy = -2; dy <= 2; dy += 2) for (let dx = -2; dx <= 2; dx += 2) {
+        for (let rr = r0; rr <= r1; rr++) {
+          const cov = coverage(G, w, h, p.x + dx, p.y + dy, rr, Tlow * 0.6);
+          if (cov > best.cov) best = {cov, x: p.x + dx, y: p.y + dy, r: rr};
+        }
+      }
+      if (best.cov < need) continue;
+      if (all.some((c) => Math.hypot(c.x - best.x, c.y - best.y) < (c.r + best.r) * 0.8)) continue;
+      const dE = rimContrast(px, gray, w, h, best.x, best.y, best.r);
+      if (s.debug) (s.debug.second = s.debug.second || []).push({x: best.x, y: best.y, r: best.r, cov: best.cov, dE});
+      // wood grain circles: same colour inside and out (measured: fakes ≤ 9, coins 12–29). A coin in a pile
+      // also has the same colour around it (its neighbours), so a near-perfect outline lets it through.
+      if (dE < 12 && (crowd(all, best) < 0.3 || coverage(G, w, h, best.x, best.y, best.r, Tv) < RIM_BYPASS)) continue;
+      const c = {x: best.x, y: best.y, r: best.r, dpx: 2 * best.r, edgeCov: best.cov, outline: true, second: true};
+      found.push(c); all.push(c);
+    }
+    return found;
+  }
+
+  // Circle finder: every strong edge votes for a centre one coin-radius away along its gradient.
+  // Using the coin size already measured in this photo makes it fast and keeps false circles out.
+  function findCircles(coins, gray, dist8, thr, w, h, s) {
+    const solid = coins.filter((c) => !c.guess);
+    if (!solid.length) return [];
+    const R = median(solid.map((c) => c.r)), n = w * h;
+    const g = boxBlur(gray, w, h, 1);
+    // local contrast: divide by the neighbourhood brightness so shadows and bright spots count the same
+    const local = s.light !== false ? boxBlur(g, w, h, Math.round(R * 1.5)) : null;
+    const gx = new Float32Array(n), gy = new Float32Array(n), mag = new Float32Array(n);
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+      const i = y * w + x;
+      const sx = g[i - w + 1] + 2 * g[i + 1] + g[i + w + 1] - g[i - w - 1] - 2 * g[i - 1] - g[i + w - 1];
+      const sy = g[i + w - 1] + 2 * g[i + w] + g[i + w + 1] - g[i - w - 1] - 2 * g[i - w] - g[i - w + 1];
+      const norm = local ? 100 / Math.max(20, local[i]) : 1;
+      gx[i] = sx; gy[i] = sy; mag[i] = Math.hypot(sx, sy) * norm;
+    }
+    // "strong edge" = the strongest 12% of edges in the middle of the photo
+    const sample = [];
+    for (let i = 0; i < n; i += 7) sample.push(mag[i]);
+    sample.sort((a, b) => a - b);
+    const T = sample[Math.floor(sample.length * (s.focus === 'fast' ? 0.85 : 0.88))];
+    // coins measured too small (only the gold centre stood out): look for their real outer edge
+    const edgeHits = (x, y, r, need) => {
+      let hits = 0;
+      for (let a = 0; a < 48; a++) {
+        const ca = Math.cos(a * Math.PI / 24), sa = Math.sin(a * Math.PI / 24);
+        for (let dr = -2; dr <= 2; dr++) {
+          const xx = Math.round(x + ca * (r + dr)), yy = Math.round(y + sa * (r + dr));
+          if (xx >= 0 && yy >= 0 && xx < w && yy < h && mag[yy * w + xx] >= need) { hits++; break; }
+        }
+      }
+      return hits / 48;
+    };
+    coins.forEach((c) => {
+      if (c.r >= R * 0.8) return;
+      let best = 0, bestR = 0;
+      for (let rr = Math.round(R * 0.88); rr <= Math.round(R * 1.12); rr++) { const e = edgeHits(c.x, c.y, rr, T * 0.7); if (e > best) { best = e; bestR = rr; } }
+      if (best >= 0.5) { c.r = bestR; c.dpx = 2 * bestR; c.refined = true; }
+    });
+    const acc = new Float32Array(n);
+    const r0 = Math.round(R * 0.88), r1 = Math.round(R * 1.12);
+    for (let i = 0; i < n; i++) {
+      if (mag[i] < T) continue;
+      const x = i % w, y = (i / w) | 0, m = Math.hypot(gx[i], gy[i]) || 1, ux = gx[i] / m, uy = gy[i] / m;
+      for (let rr = r0; rr <= r1; rr++) {
+        let px1 = Math.round(x + ux * rr), py1 = Math.round(y + uy * rr);
+        if (px1 >= 0 && py1 >= 0 && px1 < w && py1 < h) acc[py1 * w + px1]++;
+        px1 = Math.round(x - ux * rr); py1 = Math.round(y - uy * rr);
+        if (px1 >= 0 && py1 >= 0 && px1 < w && py1 < h) acc[py1 * w + px1]++;
+      }
+    }
+    const accS = boxBlur(acc, w, h, 2);
+    // how many votes a real coin gets in this photo
+    const atCoin = solid.map((c) => {
+      let best = 0;
+      for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+        const x = Math.round(c.x) + dx, y = Math.round(c.y) + dy;
+        if (x >= 0 && y >= 0 && x < w && y < h) best = Math.max(best, accS[y * w + x]);
+      }
+      return best;
+    });
+    const vRef = median(atCoin);
+    const minVotes = vRef * (s.focus === 'fast' ? 0.3 : s.focus === 'precise' ? 0.45 : 0.35);
+    const cands = [];
+    const step = 2;
+    for (let y = 2; y < h - 2; y += step) for (let x = 2; x < w - 2; x += step) {
+      const i = y * w + x, v = accS[i];
+      if (v < minVotes) continue;
+      let isMax = true;
+      for (let dy = -4; dy <= 4 && isMax; dy += 2) for (let dx = -4; dx <= 4; dx += 2) {
+        const j = (y + dy) * w + x + dx;
+        if (j >= 0 && j < n && accS[j] > v) { isMax = false; break; }
+      }
+      if (isMax) cands.push({x, y, v});
+    }
+    cands.sort((a, b) => b.v - a.v);
+
+    // the mat = the big area with the background colour, holes (the coins) filled in
+    const bgMask = new Uint8Array(n);
+    for (let i = 0; i < n; i++) bgMask[i] = dist8[i] <= thr ? 1 : 0;
+    const bgl = label(bgMask, w, h);
+    let big = 0; bgl.comps.forEach((c) => { if (!big || c.area > bgl.comps[big - 1].area) big = c.id; });
+    const matWall = new Uint8Array(n);
+    for (let i = 0; i < n; i++) matWall[i] = bgl.lab[i] === big ? 1 : 0;
+    const outside = floodOutside(matWall, w, h);
+    const onMat = (x, y) => { x = Math.round(x); y = Math.round(y); return x >= 0 && y >= 0 && x < w && y < h && (matWall[y * w + x] || !outside[y * w + x]); };
+
+    const covered = new Uint8Array(n);
+    const cover = (c) => {
+      const rr = c.r * 1.05;
+      for (let yy = Math.max(0, Math.floor(c.y - rr)); yy <= Math.min(h - 1, c.y + rr); yy++) {
+        for (let xx = Math.max(0, Math.floor(c.x - rr)); xx <= Math.min(w - 1, c.x + rr); xx++) {
+          if ((xx - c.x) ** 2 + (yy - c.y) ** 2 <= rr * rr) covered[yy * w + xx] = 1;
+        }
+      }
+    };
+    coins.forEach(cover);
+    const meanDist = (x, y, ra, rb, skipCovered) => {
+      let sum = 0, cnt = 0;
+      for (let yy = Math.round(y - rb); yy <= y + rb; yy += 2) for (let xx = Math.round(x - rb); xx <= x + rb; xx += 2) {
+        const d2 = (xx - x) ** 2 + (yy - y) ** 2;
+        if (xx < 0 || yy < 0 || xx >= w || yy >= h || d2 > rb * rb || d2 < ra * ra) continue;
+        if (skipCovered && covered[yy * w + xx]) continue;
+        sum += dist8[yy * w + xx]; cnt++;
+      }
+      return cnt >= 6 ? sum / cnt : null;
+    };
+    const added = [];
+    const edgeNeed = s.focus === 'fast' ? 0.5 : s.focus === 'precise' ? 0.65 : 0.55;
+    for (const c0 of cands) {
+      const x = c0.x, y = c0.y, r = R;
+      if (coins.some((c) => Math.hypot(c.x - x, c.y - y) < (c.r + r) * 0.85)) continue;
+      // a clear round edge most of the way around
+      let hits = 0;
+      for (let a = 0; a < 48; a++) {
+        const ca = Math.cos(a * Math.PI / 24), sa = Math.sin(a * Math.PI / 24);
+        for (let dr = -3; dr <= 3; dr++) {
+          const xx = Math.round(x + ca * (r + dr)), yy = Math.round(y + sa * (r + dr));
+          if (xx >= 0 && yy >= 0 && xx < w && yy < h && mag[yy * w + xx] >= T * 0.7) { hits++; break; }
+        }
+      }
+      if (hits / 48 < edgeNeed) continue;
+      // lying on the mat (not on the table, a label or the wall)
+      let on = 0;
+      for (let a = 0; a < 16; a++) if (onMat(x + Math.cos(a * Math.PI / 8) * r * 1.15, y + Math.sin(a * Math.PI / 8) * r * 1.15)) on++;
+      if (!onMat(x, y) || on < 12) continue;
+      // and standing out from the mat right around it (towel folds and shadows do not)
+      const inner = meanDist(x, y, 0, r * 0.85, false), around = meanDist(x, y, r * 1.15, r * 1.45, true);
+      if (inner === null || inner < thr * 0.35 || (around !== null && inner - around < thr * 0.25)) continue;
+      const c = {x, y, r, dpx: 2 * r, hough: true};
+      coins.push(c); added.push(c); cover(c);
+    }
+    return added;
+  }
+
+  function growCores(coins, px, gray, w, h, G, T, dbg) {
+    const why = (c, m) => { if (dbg) (dbg.core = dbg.core || []).push({x: c.x, y: c.y, r: c.r, m}); };
+    coins.forEach((c) => {
+      const lc = rgb2lab(meanColour(px, gray, w, h, c.x, c.y, 0, c.r * 0.6));
+      const lo = rgb2lab(meanColour(px, gray, w, h, c.x, c.y, c.r * 1.08, c.r * 1.22));
+      const cc = Math.hypot(lc[1], lc[2]), co = Math.hypot(lo[1], lo[2]);
+      if (cc < 12 || lc[2] - lo[2] < CORE_YD || lo[2] > lc[2] * 0.5) return why(c, `out cc${cc.toFixed(0)} yd${(lc[2] - lo[2]).toFixed(0)} co${co.toFixed(0)}`);   // not gold inside with a much less yellow (silver, often a little blue) ring just outside
+      const li = rgb2lab(meanColour(px, gray, w, h, c.x, c.y, c.r * 0.72, c.r * 0.92));
+      if (Math.hypot(li[1], li[2]) < cc * 0.75 || lc[2] - li[2] > 6) return why(c, `in ci${Math.hypot(li[1], li[2]).toFixed(0)} cc${cc.toFixed(0)} yd${(lc[2] - li[2]).toFixed(0)}`);   // already the whole coin: its silver ring is inside the circle
+      let best = {cov: 0};
+      for (let rr = Math.round(c.r * 1.2); rr <= Math.round(c.r * 1.65); rr++) {
+        for (let dy = -2; dy <= 2; dy += 2) for (let dx = -2; dx <= 2; dx += 2) {
+          const cov = coverage(G, w, h, c.x + dx, c.y + dy, rr, T * 0.6);
+          if (cov > best.cov) best = {cov, x: c.x + dx, y: c.y + dy, r: rr};
+        }
+      }
+      if (best.cov < CORE_COV) return why(c, 'cov' + best.cov.toFixed(2));
+      const grown = {x: best.x, y: best.y, r: best.r};
+      if (coins.some((o) => o !== c && overlapShare(o, grown) > 0.25)) return why(c, 'overlap');   // would run into a neighbour
+      c.x = best.x; c.y = best.y; c.r = best.r; c.dpx = 2 * best.r; c.core = true;
+    });
+  }
+
+  // coins lie flat: one circle mostly inside another is the same coin seen twice (its gold centre,
+  // a pattern on it). Keep the circle with the clearer outline; touching or slightly overlapping coins stay.
+  function dedupe(coins, maxShare) {
+    const q = (c) => (c.edgeCov != null ? c.edgeCov : 0.75) + (c.guess ? -0.3 : 0);
+    const order = coins.map((c, i) => i).sort((a, b) => q(coins[b]) - q(coins[a]) || coins[b].r - coins[a].r);
+    const keep = [];
+    order.forEach((i) => {
+      const c = coins[i];
+      if (keep.some((k) => overlapShare(k, c) > maxShare)) return;
+      keep.push(c);
+    });
+    coins.length = 0; coins.push(...keep);
+  }
+  // overlapping area as a share of the smaller circle
+  function overlapShare(a, b) {
+    const d = Math.hypot(a.x - b.x, a.y - b.y), r1 = a.r, r2 = b.r;
+    if (d >= r1 + r2) return 0;
+    const rs = Math.min(r1, r2);
+    if (d <= Math.abs(r1 - r2)) return 1;
+    const a1 = r1 * r1 * Math.acos((d * d + r1 * r1 - r2 * r2) / (2 * d * r1));
+    const a2 = r2 * r2 * Math.acos((d * d + r2 * r2 - r1 * r1) / (2 * d * r2));
+    const a3 = 0.5 * Math.sqrt(Math.max(0, (-d + r1 + r2) * (d + r1 - r2) * (d - r1 + r2) * (d + r1 + r2)));
+    return (a1 + a2 - a3) / (Math.PI * rs * rs);
+  }
+
+  function meanColour(px, gray, w, h, x, y, ra, rb) {
+    let r = 0, g = 0, b = 0, cnt = 0, rAll = 0, gAll = 0, bAll = 0, cAll = 0;
+    for (let yy = Math.max(0, Math.round(y - rb)); yy <= Math.min(h - 1, y + rb); yy++) {
+      for (let xx = Math.max(0, Math.round(x - rb)); xx <= Math.min(w - 1, x + rb); xx++) {
+        const d2 = (xx - x) ** 2 + (yy - y) ** 2;
+        if (d2 > rb * rb || d2 < ra * ra) continue;
+        const i = yy * w + xx;
+        rAll += px[i * 4]; gAll += px[i * 4 + 1]; bAll += px[i * 4 + 2]; cAll++;
+        if (gray[i] > 238) continue;   // glare
+        r += px[i * 4]; g += px[i * 4 + 1]; b += px[i * 4 + 2]; cnt++;
+      }
+    }
+    if (cnt) return [r / cnt, g / cnt, b / cnt];
+    return cAll ? [rAll / cAll, gAll / cAll, bAll / cAll] : [128, 128, 128];
+  }
+
+  // ---------- classification ----------
+  function rgb2hsv([r, g, b]) {
+    r /= 255; g /= 255; b /= 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    let h = 0;
+    if (d > 0) {
+      if (mx === r) h = 60 * (((g - b) / d) % 6);
+      else if (mx === g) h = 60 * ((b - r) / d + 2);
+      else h = 60 * ((r - g) / d + 4);
+    }
+    if (h < 0) h += 360;
+    return {h, s: mx ? d / mx : 0, v: mx};
+  }
+  function rgb2lab([r, g, b]) {
+    const f = (v) => { v /= 255; return v > 0.04045 ? Math.pow((v + 0.055) / 1.055, 2.4) : v / 12.92; };
+    r = f(r); g = f(g); b = f(b);
+    let X = (r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047, Y = r * 0.2126 + g * 0.7152 + b * 0.0722, Z = (r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883;
+    const h = (t) => t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
+    X = h(X); Y = h(Y); Z = h(Z);
+    return [116 * Y - 16, 500 * (X - Y), 200 * (Y - Z)];
+  }
+  function colorKind(rgb, satMin) {
+    const c = rgb2hsv(rgb);
+    if (c.s < satMin) return 'silver';
+    if (c.h < 32 || c.h > 330) return 'copper';
+    if (c.h < 100) return 'gold';
+    return 'silver';
+  }
+  function median(a) { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+
+  // ---------- learning from corrections ----------
+  // A coin is described by numbers that change little with light and shadow:
+  // its size in mm and how the centre colour differs from the ring colour.
+  function features(c) {
+    if (!c.center || !c.mm) return null;
+    const lc = rgb2lab(c.center), lr = rgb2lab(c.ring);
+    const cc = Math.hypot(lc[1], lc[2]), cr = Math.hypot(lr[1], lr[2]);
+    return [c.mm / 1.5, (lc[2] - lr[2]) / 4, (cc - cr) / 4, cr / 5, cc / 5, (lc[0] - lr[0]) / 8];
+  }
+  // nearest saved examples vote for the coin type (examples fixed by hand count double)
+  function knn(f, samples, k) {
+    const near = samples.map((sm) => ({id: sm.id, w: sm.m ? 2 : 1, d: Math.sqrt(sm.f.reduce((a, v, i) => a + (v - f[i]) ** 2, 0))}))
+      .sort((a, b) => a.d - b.d).slice(0, k || 7);
+    const votes = {}; let tot = 0;
+    near.forEach((x) => { const w = x.w / (x.d + 0.5); votes[x.id] = (votes[x.id] || 0) + w; tot += w; });
+    let id = null, best = 0;
+    Object.keys(votes).forEach((key) => { if (votes[key] > best) { best = votes[key]; id = key; } });
+    return {id, conf: tot ? best / tot : 0, near: near.length ? near[0].d : 99};
+  }
+
+  // s: settings {mode, focus, old2, satMin, tol}. samples: learned examples.
+  // Sets spec / sure / mm on every coin and returns the scale used.
+  function classify(coins, s, manualScale, samples) {
+    samples = samples || [];
+    const fixed = s.mode && s.mode !== 'mixed' ? SPECS.find((p) => p.id === s.mode) : null;
+    const focus = s.focus || 'balanced';
+    const tol = focus === 'fast' ? Math.max(s.tol, 1.3) : focus === 'precise' ? Math.min(s.tol, 0.7) : s.tol;
+    coins.forEach((c) => {
+      if (!c.center) { c.metal = null; return; }   // coin added by hand
+      const kc = colorKind(c.center, s.satMin), kr = colorKind(c.ring, s.satMin);
+      c.kc = kc; c.kr = kr;
+      // two-tone (10 baht): centre clearly more yellow than the ring, judged relatively so tinted light still works
+    // (measured: 10-baht coins 6 and up, silver 1 and 5 baht coins -2 to 1)
+      const lc = rgb2lab(c.center), lr = rgb2lab(c.ring);
+      c.yellowDiff = lc[2] - lr[2];
+      const twotone = c.yellowDiff >= (s.twoTone || TWO_TONE);
+      c.metal = twotone ? 'twotone' : kc;
+      if (twotone) { c.kc = 'gold'; c.kr = 'silver'; }
+      c.learned = false; c.knn = null;
+    });
+
+    // size reference: 10-baht coins in a mixed photo, or every coin when only one type is counted
+    const refMm = fixed ? fixed.mm : 26;
+    const refs = coins.filter((c) => !c.guess && !c.added && (fixed ? true : c.metal === 'twotone'));
+    const auto = refs.length ? median(refs.map((c) => c.dpx)) / refMm : null;
+    let scale = null, scaleSrc = '';
+    if (manualScale) { scale = manualScale; scaleSrc = 'manual'; }
+    else if (auto) { scale = auto; scaleSrc = 'auto'; }
+    // local scale from the nearest reference coins: corrects for a phone held at an angle
+    coins.forEach((c) => {
+      if (manualScale || !refs.length) { c.scale = scale; return; }
+      const near = refs.map((t) => ({d: Math.hypot(t.x - c.x, t.y - c.y), s: t.dpx / refMm}))
+        .sort((a, b) => a.d - b.d).slice(0, 6);
+      c.scale = median(near.map((n) => n.s));
+    });
+
+    const pool = SPECS.filter((p) => s.old2 || p.id !== 'b2old');
+    const useLearn = !fixed && samples.length >= 10;
+    coins.forEach((c) => {
+      c.mm = c.scale ? c.dpx / c.scale : null;
+      if (c.manual) { c.spec = SPECS.find((p) => p.id === c.manual); c.sure = true; return; }
+      if (fixed) {
+        c.spec = fixed;
+        // the user said every coin is this type: size only needs to rule out things that are not coins
+        // (outlines of blurred or tilted coins can measure ±20% off)
+        c.sure = !c.mm || Math.abs(c.mm - fixed.mm) <= fixed.mm * (focus === 'precise' ? 0.15 : 0.25);
+      } else if (c.metal === 'twotone' && (!c.mm || Math.abs(c.mm - 26) <= 2.5)) {
+        c.spec = SPECS[0]; c.sure = true;
+      } else if (!c.mm) {
+        c.spec = null; c.sure = false;
+      } else {
+        const same = pool.filter((p) => p.metal === c.metal || (p.id === 'b10' && (c.metal === 'silver' || c.metal === 'gold')));
+        const cands = (same.length ? same : pool).slice().sort((a, b) => Math.abs(c.mm - a.mm) - Math.abs(c.mm - b.mm));
+        const d1 = Math.abs(c.mm - cands[0].mm);
+        const d2 = cands[1] ? Math.abs(c.mm - cands[1].mm) : 99;
+        c.spec = cands[0];
+        c.sure = d1 <= tol && (d2 - d1) >= 0.4 && cands[0].metal === c.metal;
+      }
+      // what earlier corrections say about coins that look like this one
+      if (useLearn) {
+        const f = features(c);
+        if (f) {
+          const p = knn(f, samples);
+          c.knn = p;
+          if (p.near < 2.5 && p.conf >= 0.7 && SPECS.some((x) => x.id === p.id)) {
+            if (!c.spec || p.id !== c.spec.id) {
+              c.spec = SPECS.find((x) => x.id === p.id); c.learned = true;
+              c.sure = focus === 'fast' ? p.conf >= 0.8 : focus === 'balanced' ? p.conf >= 0.9 : false;
+            } else if (!c.sure && focus !== 'precise' && p.conf >= 0.85) {
+              c.sure = true; c.learned = true;
+            }
+          }
+        }
+      }
+      // coins found only by their outline, or only partly seen
+      if (c.guess && focus !== 'fast') c.sure = false;
+      if (c.hough && focus === 'precise') c.sure = false;
+    });
+    return {scale, scaleSrc};
+  }
+
+  return {SPECS, METAL_TH, load, detect, classify, features, median, isReady: () => true, _set: (o) => { if (o.floor) NORM_FLOOR = o.floor; if (o.rfMin) RF_MIN = o.rfMin; if (o.verify) VERIFY = o.verify; if (o.bypass) RIM_BYPASS = o.bypass; if (o.mad != null) SPREAD_MAD = o.mad; if (o.coreYd) CORE_YD = o.coreYd; if (o.coreCov) CORE_COV = o.coreCov; }, _t: {gradients, coverage, findByEdges, boxBlur, percentile}};
+})();
+
+</script>
+<script>
+// Coin counter app: screens, editing (tap to fix / add / delete), saving and history.
+const App = (() => {
+  const $ = (id) => document.getElementById(id);
+  const SPECS = Vision.SPECS;
+  const specOf = (id) => SPECS.find((p) => p.id === id);
+
+  // ---------- storage (this device only, until phase 3 sends to Google Sheet) ----------
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  };
+  const DEFAULTS = {name: '', branch: '', mode: 'mixed', focus: 'balanced', circles: true, light: true, learn: true, old2: false, bg: 'color', autoThr: true, thr: 60, minD: 30, satMin: 0.2, tol: 0.9, showMask: false};
+  const S = Object.assign({}, DEFAULTS, store.get('coin.settings', {}));
+  let manualScale = store.get('coin.scale', null);
+  if (S.only10 && !S.modeSet) S.mode = 'b10';   // older setting "only 10 baht"
+  delete S.only10;
+  let history = store.get('coin.history', []);
+  let samples = store.get('coin.samples', []);   // learned examples: coins people fixed or confirmed
+  const saveSettings = () => store.set('coin.settings', S);
+
+  // ---------- state of the photo being counted ----------
+  const work = document.createElement('canvas');
+  let coins = [], blobs = [], maskImg = null, scaleInfo = {scale: null, scaleSrc: ''};
+  let lastMs = null;
+  let undo = [], edits = 0, zoom = 1, waitingForCv = false, current = 'home', highlight = null;
+
+  // ---------- helpers ----------
+  const fmt = (n) => n.toLocaleString('th-TH', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const timeTh = (ts) => new Date(ts).toLocaleTimeString('th-TH', {hour: '2-digit', minute: '2-digit'}) + ' น.';
+  const dateTh = (ts) => new Date(ts).toLocaleDateString('th-TH', {day: 'numeric', month: 'short', year: 'numeric'});
+  const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString();
+  let toastT = null;
+  function toast(t) { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 2600); }
+
+  // ---------- navigation ----------
+  function show(name) {
+    current = name;
+    document.querySelectorAll('.screen').forEach((el) => { el.hidden = el.id !== 'scr-' + name; });
+    const tabbed = ['home', 'history', 'settings'].includes(name);
+    $('tabs').hidden = !tabbed;
+    $('resultBar').hidden = name !== 'result';
+    document.querySelectorAll('nav.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === name));
+    window.scrollTo(0, 0);
+    if (name === 'home') renderHome();
+    if (name === 'result') renderModes();
+    if (name === 'history') renderHistory();
+    if (name === 'settings') fillSettings();
+    document.dispatchEvent(new CustomEvent('screen', {detail: name}));   // account.js listens
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-go]');
+    if (t) { e.preventDefault(); show(t.dataset.go); }
+  });
+
+  // ---------- OpenCV ----------
+  function setCv(text, cls) { $('cvText').textContent = text; $('cvStatus').className = 'status ' + (cls || ''); }
+  function onCvScript() {
+    Vision.load().then(() => {
+      setCv('พร้อมนับ', 'ok');
+      if (waitingForCv) { waitingForCv = false; runDetect(); }
+    }).catch(onCvError);
+  }
+  function onCvError() {
+    setCv('โหลดระบบไม่สำเร็จ', 'err');
+    $('busy').hidden = true;
+    toast('โหลดระบบนับเหรียญไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วรีเฟรชหน้า');
+  }
+
+  // ---------- photo in ----------
+  function onFile(e) {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    const url = URL.createObjectURL(f);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); setImage(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); toast('เปิดรูปนี้ไม่ได้ ถ้าเป็นไฟล์ HEIC ให้ถ่ายผ่านปุ่มในหน้านี้แทน'); };
+    img.src = url;
+  }
+  $('fileCam').addEventListener('change', onFile);
+  $('fileAlbum').addEventListener('change', onFile);
+
+  function setImage(img) {
+    const MAX = 1400;
+    const k = Math.min(1, MAX / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
+    work.width = Math.round((img.naturalWidth || img.width) * k);
+    work.height = Math.round((img.naturalHeight || img.height) * k);
+    work.getContext('2d').drawImage(img, 0, 0, work.width, work.height);
+    coins = []; blobs = []; undo = []; edits = 0; zoom = 1; highlight = null;
+    show('result');
+    runDetect();
+  }
+  function runDetect() {
+    $('busy').hidden = false;
+    if (!Vision.isReady()) { $('busyText').textContent = 'กำลังเตรียมระบบนับเหรียญ…'; waitingForCv = true; return; }
+    $('busyText').textContent = 'กำลังนับเหรียญ…';
+    setTimeout(() => {
+      try {
+        const r = Vision.detect(work, S);
+        coins = r.coins; blobs = r.blobs; maskImg = r.mask; lastMs = r.ms;
+        if (S.autoThr) { S.thr = r.thr; saveSettings(); }
+        undo = []; edits = 0;
+        reclassify();
+      } catch (err) {
+        toast('นับไม่สำเร็จ ลองถ่ายรูปใหม่');
+      }
+      $('busy').hidden = true;
+    }, 40);
+  }
+  function reclassify() {
+    scaleInfo = Vision.classify(coins, S, manualScale, S.learn ? samples : []);
+    renderResult();
+  }
+
+  // ---------- result screen ----------
+  const view = $('view');
+  function renderResult() {
+    if (!work.width) return;
+    const W = work.width, H = work.height;
+    view.width = W; view.height = H;
+    $('stage').classList.toggle('fit', zoom === 1);
+    $('stage').classList.toggle('zoomed', zoom > 1);
+    view.style.width = zoom > 1 ? (zoom * 100) + '%' : '';
+    const g = view.getContext('2d');
+    if (S.showMask && maskImg) {   // the mask is made at analysis size; stretch it over the photo
+      const mc = document.createElement('canvas'); mc.width = maskImg.width; mc.height = maskImg.height;
+      mc.getContext('2d').putImageData(maskImg, 0, 0);
+      g.drawImage(mc, 0, 0, W, H);
+    } else g.drawImage(work, 0, 0);
+    const lw = Math.max(3, W / 300);
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    coins.forEach((c) => {
+      const ok = c.sure && c.spec;
+      if (highlight && !(ok && c.spec.id === highlight)) {   // other types: faint outline only
+        g.setLineDash([]); g.lineWidth = lw * 0.6; g.strokeStyle = 'rgba(255,255,255,.35)';
+        g.beginPath(); g.arc(c.x, c.y, c.r, 0, Math.PI * 2); g.stroke();
+        return;
+      }
+      const col = ok ? c.spec.color : '#FF4D4D';
+      g.setLineDash(ok ? [] : [lw * 3, lw * 2]);
+      g.lineWidth = lw; g.strokeStyle = col;
+      g.beginPath(); g.arc(c.x, c.y, c.r + lw * 1.2, 0, Math.PI * 2); g.stroke();
+      g.setLineDash([]);
+      const label = (c.spec ? c.spec.short : '') + (ok ? '' : '?');
+      const fs = Math.max(13, Math.min(c.r * 0.62, W / 22));
+      g.font = `700 ${fs}px 'IBM Plex Sans Thai', system-ui, sans-serif`;
+      const tw = g.measureText(label).width + fs * 0.7;
+      g.fillStyle = 'rgba(14,16,19,.78)';
+      roundRect(g, c.x - tw / 2, c.y - fs * 0.7, tw, fs * 1.4, fs * 0.35); g.fill();
+      g.fillStyle = col; g.fillText(label, c.x, c.y + fs * 0.04);
+      if (c.added) {   // small "+" marker for coins added by hand
+        g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(c.x + c.r * 0.72, c.y - c.r * 0.72, fs * 0.42, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#1F4E79'; g.font = `700 ${fs * 0.6}px system-ui`; g.fillText('+', c.x + c.r * 0.72, c.y - c.r * 0.7);
+      }
+    });
+    blobs.forEach((b) => {
+      g.setLineDash([lw * 3, lw * 2]); g.lineWidth = lw; g.strokeStyle = '#FF4D4D';
+      g.strokeRect(b.x, b.y, b.w, b.h); g.setLineDash([]);
+    });
+    renderSummary();
+    $('undoBtn').disabled = !undo.length;
+    $('zoomOut').disabled = zoom <= 1; $('zoomIn').disabled = zoom >= 3;
+  }
+  function roundRect(g, x, y, w, h, r) {
+    g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  }
+  function stats(includeUnsure) {
+    const counts = {}; let total = 0, unsure = 0, n = 0;
+    coins.forEach((c) => {
+      const use = c.spec && (c.sure || includeUnsure);
+      if (use) { counts[c.spec.id] = (counts[c.spec.id] || 0) + 1; total += c.spec.val; n++; }
+      if (!c.sure) unsure++;
+    });
+    return {counts, total, unsure, n};
+  }
+  function renderSummary() {
+    const st = stats(false);
+    $('sumBody').innerHTML = SPECS.filter((p) => st.counts[p.id]).map((p) =>
+      `<tr class="hl-row${highlight === p.id ? ' on' : ''}" data-hl="${p.id}"><td><span class="dot" style="border-color:${p.color === '#FFFFFF' ? '#9AA3AD' : p.color}"></span>${p.name}</td><td class="r">${st.counts[p.id]}</td><td class="r">${fmt(st.counts[p.id] * p.val)}</td></tr>`
+    ).join('') || '<tr><td colspan="3" class="muted">ยังไม่มีเหรียญที่มั่นใจ</td></tr>';
+    $('hlHint').textContent = highlight ? `แสดงเฉพาะ ${specOf(highlight).name} · แตะอีกครั้งเพื่อดูทั้งหมด` : 'แตะชนิดในตารางเพื่อดูเฉพาะเหรียญชนิดนั้นในรูป';
+    const learnedN = coins.filter((c) => c.learned).length;
+    $('learnNote').textContent = learnedN ? `ใช้ข้อมูลที่เรียนรู้ช่วยแยก ${learnedN} เหรียญ` : '';
+    $('totalVal').textContent = fmt(st.total) + ' ฿';
+    $('totalNote').textContent = st.unsure ? `ยอดรวม (ยังไม่รวม ${st.unsure} เหรียญรอตรวจ)` : `ยอดรวม · ${st.n} เหรียญ`;
+    let b = '';
+    if (st.unsure) b += `<div class="banner bad"><b>${st.unsure} เหรียญ</b>&nbsp;รอตรวจ (วงแดง) แตะเพื่อเลือกชนิดหรือลบ</div>`;
+    if (blobs.length) b += `<div class="banner bad">มี ${blobs.length} จุดที่อาจเป็นเหรียญซ้อนกัน (กรอบแดง) แตะในกรอบเพื่อเพิ่มเหรียญ หรือเกลี่ยแล้วถ่ายใหม่</div>`;
+    if (!coins.length) b += '<div class="banner bad">ไม่พบเหรียญ ลองถ่ายใหม่บนผ้าสีเข้ม หรือแตะที่เหรียญเพื่อเพิ่มเอง</div>';
+    if (S.mode === 'mixed' && coins.length && !scaleInfo.scale) b += '<div class="banner info">ไม่พบเหรียญ 10 บาทในรูป ระบบจึงยังไม่รู้ขนาดจริง แตะเหรียญที่รู้ชนิด 1 เหรียญ แล้วกด "ใช้เหรียญนี้เป็นขนาดอ้างอิง"</div>';
+    $('banners').innerHTML = b;
+  }
+
+  // tap a type in the table: show only that type on the photo
+  $('sumBody').addEventListener('click', (e) => {
+    const tr = e.target.closest('tr[data-hl]'); if (!tr) return;
+    highlight = highlight === tr.dataset.hl ? null : tr.dataset.hl;
+    renderResult();
+  });
+
+  // zoom
+  $('zoomIn').addEventListener('click', () => { zoom = Math.min(3, zoom + 1); renderResult(); });
+  $('zoomOut').addEventListener('click', () => { zoom = Math.max(1, zoom - 1); renderResult(); });
+
+  // tap on photo
+  view.addEventListener('click', (e) => {
+    const rect = view.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * view.width / rect.width;
+    const y = (e.clientY - rect.top) * view.height / rect.height;
+    let best = -1, bd = Infinity;
+    coins.forEach((c, i) => { const d = Math.hypot(c.x - x, c.y - y); if (d <= c.r * 1.1 && d < bd) { bd = d; best = i; } });
+    if (best >= 0) openCoinSheet(coins[best]); else openAddSheet(x, y);
+  });
+
+  // ---------- sheet: fix / delete / add ----------
+  let sheetAction = null;
+  function typeButtons(currentId, onPick) {
+    const list = SPECS.filter((p) => S.old2 || p.id !== 'b2old');
+    const box = $('shTypes'); box.innerHTML = '';
+    list.forEach((p) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      if (p.id === currentId) b.className = 'on';
+      b.innerHTML = `<b>${p.name}</b><span>${p.mm} มม.</span>`;
+      b.addEventListener('click', () => { $('sheet').close(); onPick(p); });
+      box.appendChild(b);
+    });
+  }
+  function openCoinSheet(c) {
+    $('shTitle').textContent = 'เหรียญนี้คือ?';
+    const parts = [];
+    if (c.mm) parts.push('วัดได้ ' + c.mm.toFixed(1) + ' มม.');
+    if (c.metal) parts.push('สี' + Vision.METAL_TH[c.metal]);
+    if (c.added) parts.push('เพิ่มเอง');
+    $('shInfo').textContent = parts.join(' · ');
+    const g = $('shGuess');
+    if (!c.sure && c.spec) { g.hidden = false; g.textContent = 'ระบบเดา: ' + c.spec.name + ' (ไม่แน่ใจ)'; } else g.hidden = true;
+    typeButtons(c.spec && c.sure ? c.spec.id : null, (p) => {
+      undo.push({t: 'set', c, prev: c.manual}); c.manual = p.id; edits++; reclassify();
+    });
+    const ex = $('shExtra'); ex.innerHTML = '';
+    const del = document.createElement('button');
+    del.type = 'button'; del.className = 'btn danger block'; del.textContent = 'ไม่ใช่เหรียญ (ลบจุดนี้)';
+    del.addEventListener('click', () => {
+      $('sheet').close();
+      const i = coins.indexOf(c); if (i < 0) return;
+      coins.splice(i, 1); undo.push({t: 'del', c, i}); edits++; reclassify();
+    });
+    ex.appendChild(del);
+    if (S.mode === 'mixed' && !c.added) {
+      const cal = document.createElement('button');
+      cal.type = 'button'; cal.className = 'btn block'; cal.textContent = 'ใช้เหรียญนี้เป็นขนาดอ้างอิง';
+      cal.addEventListener('click', () => {
+        $('sheet').close();
+        const id = c.manual || (c.spec && c.spec.id) || 'b10';
+        pickForCalibration(c, id);
+      });
+      ex.appendChild(cal);
+    }
+    $('sheet').showModal();
+  }
+  function pickForCalibration(c, id) {
+    typeButtons(id, (p) => {
+      manualScale = c.dpx / p.mm; store.set('coin.scale', manualScale);
+      undo.push({t: 'set', c, prev: c.manual}); c.manual = p.id; edits++;
+      reclassify(); toast('ตั้งขนาดอ้างอิงจาก ' + p.name + ' แล้ว');
+    });
+    $('shTitle').textContent = 'เหรียญนี้คือเหรียญอะไร?';
+    $('shInfo').textContent = 'ระบบจะใช้ขนาดของเหรียญนี้เทียบกับเหรียญอื่น';
+    $('shGuess').hidden = true; $('shExtra').innerHTML = '';
+    $('sheet').showModal();
+  }
+  function openAddSheet(x, y) {
+    const r = coins.length ? Vision.median(coins.map((c) => c.r)) : work.width / 22;
+    const add = (p) => {
+      const c = {x, y, r, dpx: 2 * r, manual: p.id, added: true};
+      coins.push(c); undo.push({t: 'add', c}); edits++; reclassify();
+    };
+    if (S.mode !== 'mixed') { add(specOf(S.mode)); toast(`เพิ่มเหรียญ ${specOf(S.mode).name} แล้ว (กดปุ่มย้อนกลับด้านบนถ้าเพิ่มผิด)`); return; }
+    $('shTitle').textContent = 'เพิ่มเหรียญตรงนี้';
+    $('shInfo').textContent = 'เลือกชนิดของเหรียญที่ระบบมองไม่เห็น';
+    $('shGuess').hidden = true; $('shExtra').innerHTML = '';
+    typeButtons(null, add);
+    $('sheet').showModal();
+  }
+  $('shCancel').addEventListener('click', () => $('sheet').close());
+  $('sheet').addEventListener('click', (e) => { if (e.target === $('sheet')) $('sheet').close(); });
+
+  $('undoBtn').addEventListener('click', () => {
+    const a = undo.pop(); if (!a) return;
+    if (a.t === 'set') a.c.manual = a.prev;
+    if (a.t === 'del') coins.splice(Math.min(a.i, coins.length), 0, a.c);
+    if (a.t === 'add') { const i = coins.indexOf(a.c); if (i >= 0) coins.splice(i, 1); }
+    edits = Math.max(0, edits - 1);
+    reclassify();
+  });
+
+  // ---------- confirm dialog ----------
+  function ask(title, text, buttons) {
+    $('askTitle').textContent = title; $('askText').textContent = text;
+    const box = $('askBtns'); box.innerHTML = '';
+    buttons.forEach(([label, cls, fn]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn block ' + (cls || ''); b.textContent = label;
+      b.addEventListener('click', () => { $('ask').close(); if (fn) fn(); });
+      box.appendChild(b);
+    });
+    $('ask').showModal();
+  }
+
+  // ---------- save ----------
+  $('saveBtn').addEventListener('click', () => {
+    if (!work.width) return;
+    const st = stats(false);
+    if (!st.unsure) { doSave(false); return; }
+    const all = stats(true);
+    ask(`ยังมี ${st.unsure} เหรียญรอตรวจ`, 'จะนับเหรียญที่รอตรวจด้วยหรือไม่', [
+      [`นับรวมตามที่ระบบเดา (${fmt(all.total)} ฿)`, 'primary', () => doSave(true)],
+      [`ไม่นับเหรียญที่รอตรวจ (${fmt(st.total)} ฿)`, '', () => doSave(false)],
+      ['กลับไปตรวจก่อน', '', null]
+    ]);
+  });
+  function thumbnail() {
+    const t = document.createElement('canvas');
+    const k = 240 / Math.max(view.width, view.height);
+    t.width = Math.round(view.width * k); t.height = Math.round(view.height * k);
+    t.getContext('2d').drawImage(view, 0, 0, t.width, t.height);
+    return t.toDataURL('image/jpeg', 0.6);
+  }
+  async function doSave(includeUnsure) {
+    const st = stats(includeUnsure);
+    const rec = {
+      id: Date.now().toString(36), ts: Date.now(), name: S.name, branch: S.branch,
+      counts: st.counts, total: st.total, coins: st.n, edits, unsure: includeUnsure ? 0 : st.unsure,
+      guessedIncluded: includeUnsure ? st.unsure : 0, thumb: thumbnail()
+    };
+    // ยิ้มนับ: the server takes the credits first; nothing is saved if that fails
+    if (typeof Account !== 'undefined' && !(await Account.chargeSave(rec))) return;
+    history.unshift(rec);
+    if (history.length > 300) history = history.slice(0, 300);
+    learnFrom(includeUnsure);
+    if (!store.set('coin.history', history)) {
+      // storage full: drop old thumbnails and try again
+      history.forEach((h, i) => { if (i > 30) h.thumb = null; });
+      if (!store.set('coin.history', history)) toast('พื้นที่ในเครื่องเต็ม บันทึกไม่สำเร็จ');
+    }
+    $('savedCard').innerHTML = recordHtml(rec);
+    show('saved');
+  }
+  // keep what this count taught us: every coin fixed by hand, plus a few the system got right on its own
+  function learnFrom(includeUnsure) {
+    const fresh = [];
+    const auto = [];
+    coins.forEach((c) => {
+      if (!c.spec || !(c.sure || includeUnsure)) return;
+      const f = Vision.features(c); if (!f) return;
+      const item = {f: f.map((v) => Math.round(v * 100) / 100), id: c.spec.id, m: c.manual ? 1 : 0, ts: Date.now()};
+      if (c.manual) fresh.push(item); else auto.push(item);
+    });
+    auto.sort(() => Math.random() - 0.5);
+    samples = samples.concat(fresh, auto.slice(0, 12));
+    if (samples.length > 1500) {   // drop the oldest automatic examples first
+      const keep = samples.filter((x) => x.m).slice(-800);
+      samples = keep.concat(samples.filter((x) => !x.m).slice(-(1500 - keep.length)));
+    }
+    store.set('coin.samples', samples);
+  }
+
+  function recordHtml(r) {
+    const rows = SPECS.filter((p) => r.counts[p.id]).map((p) => `<div class="kv"><span>${p.name} × ${r.counts[p.id]}</span><span>${fmt(r.counts[p.id] * p.val)}</span></div>`).join('');
+    return `<div class="kv"><span>วันเวลา</span><span>${dateTh(r.ts)} · ${timeTh(r.ts)}</span></div>
+      <div class="kv"><span>ผู้นับ / สาขา</span><span>${esc(r.name || '-')} · ${esc(r.branch || '-')}</span></div>
+      <div class="kv"><span>จำนวนเหรียญ</span><span>${r.coins} เหรียญ</span></div>
+      <div class="kv"><span>แก้ไขด้วยมือ</span><span>${r.edits} ครั้ง</span></div>
+      ${r.guessedIncluded ? `<div class="kv"><span>นับตามที่ระบบเดา</span><span>${r.guessedIncluded} เหรียญ</span></div>` : ''}
+      ${r.unsure ? `<div class="kv"><span>ไม่ได้นับ (รอตรวจ)</span><span>${r.unsure} เหรียญ</span></div>` : ''}
+      <div style="height:1px;background:#EEF1F4;margin:6px 0"></div>${rows}
+      <div class="kv" style="align-items:baseline"><b>ยอดรวม</b><b style="font-size:24px">${fmt(r.total)} ฿</b></div>`;
+  }
+
+  // ---------- home ----------
+  function itemHtml(r, i) {
+    const badge = r.edits || r.guessedIncluded || r.unsure
+      ? `<span class="pill warn">แก้มือ ${r.edits}${r.unsure ? ' · ไม่นับ ' + r.unsure : ''}</span>` : '<span class="pill ok">ผ่าน</span>';
+    const img = r.thumb ? `<img src="${r.thumb}" alt="">` : '<span class="thumb"></span>';
+    return `<button class="item" type="button" data-i="${i}">${img}<span class="grow"><b>${timeTh(r.ts)} · ${r.coins} เหรียญ</b><span class="muted small">${sameDay(r.ts, Date.now()) ? '' : dateTh(r.ts) + ' · '}${esc(r.name || 'ไม่ระบุชื่อ')}</span></span><span class="amt"><b>${fmt(r.total)} ฿</b>${badge}</span></button>`;
+  }
+  // ---------- "count by type" menu ----------
+  const MODES = [['mixed', 'ปนหลายชนิด']].concat(SPECS.filter((p) => p.id !== 'b2old').map((p) => [p.id, 'เฉพาะ ' + p.name]));
+  function renderModes() {
+    ['modeChips', 'resultModes'].forEach((id) => {
+      $(id).innerHTML = MODES.map(([m, label]) => `<button type="button" data-mode="${m}" class="${S.mode === m ? 'on' : ''}">${label}</button>`).join('');
+    });
+    $('modeHint').textContent = S.mode === 'mixed' ? 'ระบบแยกชนิดให้อัตโนมัติ' : 'ทุกเหรียญในรูปนับเป็น ' + specOf(S.mode).name;
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-mode]'); if (!b) return;
+    S.mode = b.dataset.mode; S.modeSet = true; saveSettings(); highlight = null; renderModes();
+    if (current === 'result' && work.width) reclassify(); else if (work.width) needClassify = true;
+  });
+
+  function renderHome() {
+    renderModes();
+    $('hello').textContent = S.name ? 'สวัสดี, ' + S.name : 'สวัสดี (ตั้งชื่อได้ในหน้าตั้งค่า)';
+    $('branchChip').textContent = S.branch ? 'สาขา: ' + S.branch : 'ยังไม่ได้ตั้งสาขา';
+    $('todayLabel').textContent = new Date().toLocaleDateString('th-TH', {weekday: 'long', day: 'numeric', month: 'short'});
+    const today = history.filter((r) => sameDay(r.ts, Date.now()));
+    $('todayTotal').textContent = fmt(today.reduce((a, r) => a + r.total, 0)) + ' ฿';
+    $('todaySub').textContent = today.length ? `นับแล้ว ${today.length} ครั้ง · ${today.reduce((a, r) => a + r.coins, 0)} เหรียญ` : 'ยังไม่มีการนับวันนี้';
+    $('recentList').innerHTML = history.slice(0, 3).map((r, i) => itemHtml(r, i)).join('') || '<div class="empty">ยังไม่มีประวัติ กดถ่ายรูปเพื่อเริ่มนับ</div>';
+  }
+
+  // ---------- history ----------
+  let histFilter = 'today', histOpen = -1;
+  $('histFilters').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-f]'); if (!b) return;
+    histFilter = b.dataset.f;
+    document.querySelectorAll('#histFilters button').forEach((x) => x.classList.toggle('on', x === b));
+    renderHistory();
+  });
+  function renderHistory() {
+    const now = Date.now();
+    const list = history.map((r, i) => ({r, i})).filter(({r}) =>
+      histFilter === 'all' || (histFilter === 'today' ? sameDay(r.ts, now) : now - r.ts < 7 * 864e5));
+    $('histTotal').textContent = fmt(list.reduce((a, x) => a + x.r.total, 0)) + ' ฿';
+    $('histCount').textContent = `${list.length} ครั้ง / ${list.reduce((a, x) => a + x.r.coins, 0)}`;
+    $('histList').innerHTML = list.map(({r, i}) => itemHtml(r, i)).join('') || '<div class="empty">ไม่มีรายการในช่วงนี้</div>';
+    const byType = {};
+    list.forEach(({r}) => Object.entries(r.counts || {}).forEach(([id, n]) => { byType[id] = (byType[id] || 0) + n; }));
+    const rows = SPECS.filter((p) => byType[p.id]).map((p) =>
+      `<tr><td><span class="dot" style="border-color:${p.color === '#FFFFFF' ? '#9AA3AD' : p.color}"></span>${p.name}</td><td class="r">${byType[p.id]}</td><td class="r">${fmt(byType[p.id] * p.val)}</td></tr>`).join('');
+    $('histTypes').innerHTML = rows || '<tr><td colspan="3" class="muted">ยังไม่มีข้อมูล</td></tr>';
+  }
+  document.addEventListener('click', (e) => {
+    const it = e.target.closest('.item[data-i]'); if (!it) return;
+    histOpen = +it.dataset.i;
+    const r = history[histOpen]; if (!r) return;
+    $('histDetail').innerHTML = (r.thumb ? `<img src="${r.thumb}" alt="รูปที่นับ" style="width:100%;border-radius:12px;margin-bottom:10px">` : '') + recordHtml(r);
+    $('histDlg').showModal();
+  });
+  $('histClose').addEventListener('click', () => $('histDlg').close());
+  $('histDel').addEventListener('click', () => {
+    $('histDlg').close();
+    ask('ลบรายการนี้?', 'ลบแล้วกู้คืนไม่ได้', [
+      ['ลบ', 'danger', () => { history.splice(histOpen, 1); store.set('coin.history', history); show(current); }],
+      ['ยกเลิก', '', null]
+    ]);
+  });
+
+  // ---------- settings ----------
+  const F = {setName: 'name', setBranch: 'branch', setMode: 'mode', setFocus: 'focus', setCircles: 'circles', setLight: 'light', setLearn: 'learn', setOld2: 'old2', setBg: 'bg', setThr: 'thr', setMinD: 'minD', setSat: 'satMin', setTol: 'tol', setMask: 'showMask'};
+  function labels() {
+    $('thrVal').textContent = S.autoThr ? S.thr + ' (อัตโนมัติ)' : S.thr;
+    $('minDVal').textContent = S.minD; $('satVal').textContent = (+S.satMin).toFixed(2); $('tolVal').textContent = (+S.tol).toFixed(1);
+    const by = {}; samples.forEach((x) => { by[x.id] = (by[x.id] || 0) + 1; });
+    $('learnInfo').textContent = samples.length
+      ? `เรียนรู้แล้ว ${samples.length} ตัวอย่าง (${SPECS.filter((p) => by[p.id]).map((p) => p.name + ' ' + by[p.id]).join(', ')}) · แก้ด้วยมือ ${samples.filter((x) => x.m).length}` + (samples.length < 10 ? ' · เริ่มใช้เมื่อครบ 10 ตัวอย่าง' : '')
+      : 'ยังไม่มีข้อมูล ระบบจะเก็บจากเหรียญที่คุณแก้และยืนยันทุกครั้งที่กดบันทึก';
+    $('calInfo').textContent = manualScale ? `ตั้งเองไว้: ${manualScale.toFixed(2)} พิกเซล/มม. (ใช้แทนการวัดจากเหรียญ 10 บาท)` : 'อัตโนมัติ: ใช้เหรียญ 10 บาทในรูปเป็นไม้บรรทัด';
+  }
+  function fillSettings() {
+    Object.entries(F).forEach(([id, k]) => { const el = $(id); if (el.type === 'checkbox') el.checked = !!S[k]; else el.value = S[k]; });
+    $('setAuto').value = S.autoThr ? '1' : '0';
+    labels();
+  }
+  Object.entries(F).forEach(([id, k]) => {
+    const el = $(id);
+    el.addEventListener(el.type === 'range' ? 'input' : 'change', () => {
+      S[k] = el.type === 'checkbox' ? el.checked : (el.type === 'range' ? +el.value : el.value);
+      if (k === 'thr') S.autoThr = false, $('setAuto').value = '0';
+      if (k === 'mode') S.modeSet = true;
+      saveSettings(); labels();
+    });
+  });
+  $('setAuto').addEventListener('change', () => { S.autoThr = $('setAuto').value === '1'; saveSettings(); labels(); });
+  // changes that need a new detection / classification are applied when the result screen is next shown
+  ['setBg', 'setAuto', 'setThr', 'setMinD', 'setFocus', 'setCircles', 'setLight'].forEach((id) => $(id).addEventListener('change', () => { if (work.width) needDetect = true; }));
+  ['setMode', 'setLearn', 'setOld2', 'setSat', 'setTol', 'setMask'].forEach((id) => $(id).addEventListener('change', () => { if (work.width) needClassify = true; }));
+  let needDetect = false, needClassify = false;
+  const _show = show;
+  show = function (name) {   // re-run detection if settings changed while a photo is open
+    _show(name);
+    if (name === 'result' && needDetect) { needDetect = needClassify = false; runDetect(); }
+    else if (name === 'result' && needClassify) { needClassify = false; reclassify(); }
+  };
+  $('clearCal').addEventListener('click', () => { manualScale = null; store.set('coin.scale', null); labels(); needClassify = true; toast('ล้างขนาดอ้างอิงแล้ว'); });
+  $('clearHist').addEventListener('click', () => ask('ล้างประวัติทั้งหมด?', `ลบ ${history.length} รายการ กู้คืนไม่ได้`, [
+    ['ล้างทั้งหมด', 'danger', () => { history = []; store.set('coin.history', history); toast('ล้างประวัติแล้ว'); }],
+    ['ยกเลิก', '', null]
+  ]));
+  $('testBtn').addEventListener('click', makeTestImage);
+  $('clearLearn').addEventListener('click', () => ask('ล้างข้อมูลที่เรียนรู้?', `ลบ ${samples.length} ตัวอย่าง ระบบจะกลับไปใช้กฎพื้นฐานอย่างเดียว`, [
+    ['ล้างข้อมูล', 'danger', () => { samples = []; store.set('coin.samples', samples); labels(); needClassify = true; toast('ล้างข้อมูลที่เรียนรู้แล้ว'); }],
+    ['ยกเลิก', '', null]
+  ]));
+
+  // ---------- synthetic test photo ----------
+  function makeTestImage() {
+    const c = document.createElement('canvas');
+    const W = 1200, H = 900, ppm = 7;
+    c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    const bg = g.createRadialGradient(W / 2, H / 2, 100, W / 2, H / 2, 800);
+    bg.addColorStop(0, '#1d1e22'); bg.addColorStop(1, '#0f1012');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    const list = ['b10', 'b10', 'b10', 'b5', 'b5', 'b2', 'b2', 'b1', 'b1', 'b1', 's50', 's25'];
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const placed = [];
+    list.forEach((id) => {
+      const sp = specOf(id), r = sp.mm * ppm / 2;
+      for (let t = 0; t < 500; t++) {
+        const x = r + 30 + rnd() * (W - 2 * r - 60), y = r + 30 + rnd() * (H - 2 * r - 60);
+        if (placed.every((p) => Math.hypot(p.x - x, p.y - y) > p.r + r + 18)) { placed.push({x, y, r, sp}); break; }
+      }
+    });
+    const pal = {silver: ['#e6e9ec', '#9fa5ac'], gold: ['#eec96c', '#b4862a'], copper: ['#d38d58', '#8b4c24']};
+    placed.forEach((p, i) => {
+      const grad = (c1, c2, rr) => { const gr = g.createRadialGradient(p.x - rr * .3, p.y - rr * .3, rr * .1, p.x, p.y, rr); gr.addColorStop(0, c1); gr.addColorStop(1, c2); return gr; };
+      const disk = (rr, fill) => { g.beginPath(); g.arc(p.x, p.y, rr, 0, Math.PI * 2); g.fillStyle = fill; g.fill(); };
+      if (p.sp.metal === 'twotone') { disk(p.r, grad(...pal.silver, p.r)); disk(p.r * 0.62, grad(...pal.gold, p.r * 0.62)); }
+      else disk(p.r, grad(...pal[p.sp.metal], p.r));
+      g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y, p.r * 0.86, 0, Math.PI * 2); g.stroke();
+      if (i === 4) { g.beginPath(); g.ellipse(p.x - p.r * .25, p.y - p.r * .3, p.r * .22, p.r * .12, -0.6, 0, Math.PI * 2); g.fillStyle = 'rgba(255,255,255,.95)'; g.fill(); }
+    });
+    setImage(c);
+  }
+
+  // ---------- start ----------
+  document.documentElement.lang = 'th';
+  show('home');
+  // the coin finder is plain JavaScript inside this page: ready immediately
+  onCvScript();
+  return {onCvScript, onCvError, setImage, get coins() { return coins; }, get ms() { return lastMs; }, get samples() { return samples; }, set samples(v) { samples = v; }, stats, reclassify, show: (n) => show(n)};
+})();
+
+</script>
+
+<script>
+// Calls the Apps Script server (google.script.run) as promises.
+// On our own website it calls the same functions through doPost; on this computer MockServer answers instead.
+const Api = (() => {
+  const call = (fn, ...args) => new Promise((resolve, reject) => {
+    const fail = (e) => reject(new Error(String((e && e.message) || e).replace(/^(Exception|Error):\s*/, '')));
+    if (window.google && google.script && google.script.run) {
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(fail)[fn](...args);
+    } else if (window.YIM_API_URL) {
+      // on our own website (yimnub.com): the same server functions over HTTPS.
+      // text/plain keeps it a "simple" request, so the browser sends it straight to Apps Script.
+      fetch(window.YIM_API_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({fn, args})})
+        .then((r) => r.json())
+        .then((r) => (r.ok ? resolve(r.result) : fail(r.error)))
+        .catch(() => fail(new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่')));
+    } else if (typeof MockServer !== 'undefined') {
+      Promise.resolve().then(() => MockServer[fn](...args)).then(resolve, fail);
+    } else fail(new Error('ไม่พบเซิร์ฟเวอร์'));
+  });
+  return {
+    requestCode: (email) => call('requestLoginCode', email),
+    verify: (email, code) => call('verifyLoginCode', email, code),
+    me: (token) => call('getMe', token),
+    logout: (token) => call('logout', token),
+    save: (token, rec) => call('saveCount', token, rec),
+    ledger: (token) => call('getLedger', token, 30),
+    adminFind: (token, q) => call('adminFindUser', token, q),
+    adminGrant: (token, email, amount, note) => call('adminGrant', token, email, amount, note)
+  };
+})();
+
+</script>
+<script>
+// ยิ้มนับ: sign-in, credits, top-up and admin screens. The coin counter itself lives in app.js / vision.js.
+const Account = (() => {
+  const $ = (id) => document.getElementById(id);
+  // package prices are what the customer pays (seller is an individual, not VAT registered)
+  const PACKAGES = [
+    {id: 'p49', price: 49, credits: 500, bonus: ''},
+    {id: 'p99', price: 99, credits: 1100, bonus: '+10%'},
+    {id: 'p299', price: 299, credits: 3600, bonus: '+20%'},
+    {id: 'p999', price: 999, credits: 13000, bonus: '+30%'}
+  ];
+  let token = null, me = null, admRows = [], admSel = null;
+  try { token = localStorage.getItem('yim.token'); } catch (e) { token = null; }
+
+  const n = (v) => Number(v || 0).toLocaleString('th-TH');
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const busy = (on, text) => { $('busy').hidden = !on; if (text) $('busyText').textContent = text; };
+  let toastT = null;
+  const toast = (t) => { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 3200); };
+  const cost = () => (me && me.cost) || 10;
+  const setToken = (t) => { token = t; try { if (t) localStorage.setItem('yim.token', t); else localStorage.removeItem('yim.token'); } catch (e) { /* private mode */ } };
+  const needsLogin = (e) => /เข้าสู่ระบบ/.test(e.message);
+
+  // a yes/no question in the app's dialog
+  function confirmBox(title, text, okLabel, okCls) {
+    return new Promise((resolve) => {
+      $('askTitle').textContent = title; $('askText').textContent = text;
+      const box = $('askBtns'); box.innerHTML = '';
+      [[okLabel, okCls || 'primary', true], ['ยกเลิก', '', false]].forEach(([label, cls, val]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn block ' + cls; b.textContent = label;
+        b.addEventListener('click', () => { $('ask').close(); resolve(val); });
+        box.appendChild(b);
+      });
+      $('ask').showModal();
+    });
+  }
+
+  function render() {
+    if (!me) return;
+    $('creditVal').textContent = n(me.credits) + ' เครดิต';
+    $('creditSub').textContent = `นับได้อีก ${n(Math.floor(me.credits / cost()))} รูป`;
+    $('creditBox').classList.toggle('low', me.credits < cost() * 5);
+    $('accEmail').textContent = me.email;
+    $('accCredits').textContent = n(me.credits) + ' เครดิต';
+    $('adminBtn').hidden = !me.isAdmin;
+    $('topCredits').textContent = n(me.credits) + ' เครดิต';
+    $('topSub').textContent = `นับได้อีก ${n(Math.floor(me.credits / cost()))} รูป · ${cost()} เครดิตต่อรูป`;
+    $('myEmail').textContent = me.email;
+  }
+
+  async function refresh() {
+    if (!token) { App.show('login'); return; }
+    try { me = await Api.me(token); render(); } catch (e) {
+      if (needsLogin(e)) { setToken(null); me = null; App.show('login'); } else toast('เชื่อมต่อไม่ได้: ' + e.message);
+    }
+  }
+
+  // ---------- sign in ----------
+  async function sendCode() {
+    const email = $('loginEmail').value.trim();
+    if (!email) { toast('กรอกอีเมลก่อน'); return; }
+    busy(true, 'กำลังส่งรหัสไปที่อีเมล…');
+    try {
+      await Api.requestCode(email);
+      $('loginSentTo').textContent = email;
+      $('loginStep1').hidden = true; $('loginStep2').hidden = false;
+      $('loginCode').value = ''; $('loginCode').focus();
+    } catch (e) { toast(e.message); }
+    busy(false);
+  }
+  $('loginSend').addEventListener('click', sendCode);
+  $('loginEmail').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendCode(); });
+  async function verify() {
+    busy(true, 'กำลังตรวจรหัส…');
+    try {
+      const r = await Api.verify($('loginEmail').value.trim(), $('loginCode').value.trim());
+      setToken(r.token); me = r.me; render();
+      $('loginStep1').hidden = false; $('loginStep2').hidden = true;
+      App.show('home');
+      if (r.isNew) toast('ยินดีต้อนรับ รับฟรี ' + n(me.credits) + ' เครดิต');
+    } catch (e) { toast(e.message); }
+    busy(false);
+  }
+  $('loginVerify').addEventListener('click', verify);
+  $('loginCode').addEventListener('keydown', (e) => { if (e.key === 'Enter') verify(); });
+  $('loginBack').addEventListener('click', () => { $('loginStep1').hidden = false; $('loginStep2').hidden = true; });
+  $('logoutBtn').addEventListener('click', async () => {
+    if (!(await confirmBox('ออกจากระบบ?', 'ประวัติการนับในเครื่องนี้ยังอยู่ เข้าสู่ระบบใหม่ด้วยอีเมลเดิมได้ทุกเมื่อ', 'ออกจากระบบ', 'danger'))) return;
+    try { if (token) await Api.logout(token); } catch (e) { /* ignore */ }
+    setToken(null); me = null; App.show('login');
+  });
+
+  // ---------- credits taken when a count is saved ----------
+  async function chargeSave(rec) {
+    if (!token) { App.show('login'); return false; }
+    busy(true, 'กำลังบันทึก…');
+    try {
+      const r = await Api.save(token, {coins: rec.coins, total: rec.total, counts: rec.counts, edits: rec.edits, branch: rec.branch || '', name: rec.name || ''});
+      busy(false);
+      if (!r.ok) {
+        if (me) { me.credits = r.credits; render(); }
+        if (await confirmBox('เครดิตไม่พอ', `การบันทึกใช้ ${cost()} เครดิต ตอนนี้มี ${n(r.credits)} เครดิต ผลการนับยังอยู่ในหน้านี้ เติมเครดิตแล้วกลับมากดบันทึกได้`, 'เติมเครดิต')) App.show('topup');
+        return false;
+      }
+      me.credits = r.credits; render();
+      return true;
+    } catch (e) {
+      busy(false);
+      if (needsLogin(e)) { setToken(null); App.show('login'); toast('กรุณาเข้าสู่ระบบใหม่ แล้วนับรูปนี้อีกครั้ง'); return false; }
+      toast('บันทึกไม่สำเร็จ ลองอีกครั้ง: ' + e.message);
+      return false;
+    }
+  }
+
+  // ---------- top-up ----------
+  function renderTopup() {
+    render();
+    $('pkgList').innerHTML = PACKAGES.map((p) => `<div class="item pkg"><span class="grow"><b>${n(p.credits)} เครดิต</b><span class="muted small">นับได้ ${n(p.credits / cost())} รูป${p.bonus ? ' · โบนัส ' + p.bonus : ''}</span></span><span class="amt"><b>${n(p.price)} ฿</b><button class="btn primary" type="button" style="min-height:40px;padding:0 14px" data-pkg="${p.id}">เลือก</button></span></div>`).join('');
+    loadLedger();
+  }
+  $('pkgList').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-pkg]'); if (!b) return;
+    const p = PACKAGES.find((x) => x.id === b.dataset.pkg);
+    // automatic PromptPay payment arrives in the next phase (Stripe); until then the admin adds credits by hand
+    confirmBox(`แพ็กเกจ ${n(p.credits)} เครดิต · ${n(p.price)} บาท`, `ระบบจ่ายเงินอัตโนมัติด้วย QR พร้อมเพย์กำลังจะเปิด ตอนนี้ให้ติดต่อแอดมิน แจ้งอีเมล ${me ? me.email : ''} และแพ็กเกจที่เลือก แอดมินจะเติมเครดิตให้`, 'เข้าใจแล้ว').then(() => {});
+  });
+  async function loadLedger() {
+    if (!token) return;
+    $('ledgerList').innerHTML = '<div class="empty">กำลังโหลด…</div>';
+    try {
+      const rows = await Api.ledger(token);
+      $('ledgerList').innerHTML = rows.map((r) => `<div class="item"><span class="grow"><b>${esc(r.reason)}</b><span class="muted small">${new Date(r.time).toLocaleString('th-TH', {dateStyle: 'medium', timeStyle: 'short'})}</span></span><span class="amt"><b class="${r.change < 0 ? 'minus' : 'plus'}">${r.change > 0 ? '+' : ''}${n(r.change)}</b><span class="muted small">เหลือ ${n(r.balance)}</span></span></div>`).join('') || '<div class="empty">ยังไม่มีรายการ</div>';
+    } catch (e) { $('ledgerList').innerHTML = '<div class="empty">โหลดไม่สำเร็จ: ' + esc(e.message) + '</div>'; }
+  }
+
+  // ---------- admin: find a user, give or take credits ----------
+  async function admSearch() {
+    busy(true, 'กำลังค้นหา…');
+    try {
+      admRows = await Api.adminFind(token, $('admQ').value.trim());
+      $('admUsers').innerHTML = admRows.map((u, i) => `<button class="item" type="button" data-adm="${i}"><span class="grow"><b>${esc(u.email)}</b><span class="muted small">เข้าใช้ล่าสุด ${u.lastLogin ? new Date(u.lastLogin).toLocaleDateString('th-TH') : '-'}</span></span><span class="amt"><b>${n(u.credits)}</b><span class="muted small">เครดิต</span></span></button>`).join('') || '<div class="empty">ไม่พบผู้ใช้</div>';
+    } catch (e) { toast(e.message); }
+    busy(false);
+  }
+  $('admSearch').addEventListener('click', admSearch);
+  $('admQ').addEventListener('keydown', (e) => { if (e.key === 'Enter') admSearch(); });
+  $('admUsers').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-adm]'); if (!b) return;
+    admSel = admRows[+b.dataset.adm];
+    $('admSel').textContent = admSel.email; $('admSelCredits').textContent = n(admSel.credits) + ' เครดิต';
+    $('admGrantCard').hidden = false; $('admAmount').value = ''; $('admNote').value = '';
+    $('admGrantCard').scrollIntoView({behavior: 'smooth', block: 'center'});
+  });
+  async function admApply(sign) {
+    if (!admSel) return;
+    const amount = Math.round(Number($('admAmount').value));
+    if (!amount || amount < 0) { toast('ใส่จำนวนเครดิตเป็นตัวเลขบวก'); return; }
+    const note = $('admNote').value.trim();
+    const verb = sign > 0 ? 'เพิ่ม' : 'หัก';
+    if (!(await confirmBox(`${verb} ${n(amount)} เครดิต?`, `${admSel.email} มี ${n(admSel.credits)} เครดิต หลังทำรายการจะเหลือ ${n(admSel.credits + sign * amount)} เครดิต${note ? ' · ' + note : ''}`, verb + 'เครดิต', sign > 0 ? 'primary' : 'danger'))) return;
+    busy(true, 'กำลังบันทึก…');
+    try {
+      const r = await Api.adminGrant(token, admSel.email, sign * amount, note);
+      admSel.credits = r.credits; $('admSelCredits').textContent = n(r.credits) + ' เครดิต';
+      toast(`${verb}เครดิตแล้ว ${admSel.email} เหลือ ${n(r.credits)} เครดิต`);
+      if (me && r.email === me.email) { me.credits = r.credits; render(); }
+      admSearch();
+    } catch (e) { toast(e.message); }
+    busy(false);
+  }
+  $('admAdd').addEventListener('click', () => admApply(1));
+  $('admTake').addEventListener('click', () => admApply(-1));
+
+  // ---------- screen changes from the app ----------
+  document.addEventListener('screen', (e) => {
+    const name = e.detail;
+    if (name !== 'login' && !token) { App.show('login'); return; }
+    if (name === 'home' || name === 'settings') render();
+    if (name === 'topup') renderTopup();
+    if (name === 'admin') { if (!me || !me.isAdmin) { App.show('settings'); return; } if (!admRows.length) admSearch(); }
+  });
+
+  refresh();
+  return {chargeSave, refresh};
+})();
+
+</script></body>
 </html>
